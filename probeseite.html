@@ -392,6 +392,25 @@ footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
  .d3-karte{box-shadow:4px 4px 0 rgba(0,0,0,.12)}
  .d3-etikett{font-size:.85rem}
 }
+
+/* ===== Film: Seite läuft von selbst ===== */
+.film-start{border:1.5px solid var(--tinte);background:var(--gelb,#FFC800);color:#161718;font:600 .85rem/1 var(--f-plan);padding:.55em .8em;border-radius:3px;cursor:pointer;white-space:nowrap}
+.film-start .kurz{display:none}
+@media (max-width:760px){.film-start{width:2rem;height:2rem;padding:0;display:grid;place-items:center;border-radius:50%;font-size:.75rem}}
+@media (max-width:420px){.leiste nav{gap:.35rem}.leiste .marke{font-size:.72rem}.leiste nav a.knopf{padding:.6em .5em}.film-start .lang{display:none}.film-start .kurz{display:inline}}
+.film-schleier{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(22,23,24,.72);padding:1.5rem}
+.film-schleier[hidden]{display:none}
+.film-schleier .innen{text-align:center;max-width:26rem}
+.film-gross{display:inline-flex;align-items:center;gap:.6em;background:#FFC800;color:#161718;border:0;border-radius:4px;font:700 clamp(1.5rem,5vw,2.2rem)/1 Archivo,sans-serif;font-stretch:78%;padding:.75em 1.1em;cursor:pointer;box-shadow:8px 8px 0 rgba(0,0,0,.35)}
+.film-gross:focus-visible,.film-leiste button:focus-visible,.film-start:focus-visible{outline:3px solid #FFC800;outline-offset:3px}
+.film-schleier p{color:#ECECEA;font:400 1rem/1.5 "Source Serif 4",Georgia,serif;margin:1.2rem 0 0}
+.film-selbst{background:none;border:0;color:#ECECEA;text-decoration:underline;font:400 .95rem/1 Archivo,sans-serif;margin-top:1.4rem;cursor:pointer;padding:.6em}
+.film-leiste{position:fixed;left:50%;bottom:max(1rem,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:55;display:flex;align-items:center;gap:.6rem;background:#161718;color:#ECECEA;border:1.5px solid #FFC800;border-radius:4px;padding:.45rem .5rem .45rem .6rem;box-shadow:0 6px 24px rgba(0,0,0,.35);width:min(30rem,calc(100% - 1.5rem));font:500 .9rem/1 Archivo,sans-serif}
+.film-leiste[hidden]{display:none}
+.film-leiste button{background:#FFC800;color:#161718;border:0;border-radius:3px;font:700 1rem/1 Archivo,sans-serif;min-height:44px;padding:0 1rem;cursor:pointer;white-space:nowrap}
+.film-leiste .film-zu{background:none;color:#ECECEA;padding:0 .7rem;font-weight:400}
+.film-balken{flex:1;height:6px;background:#3A3C3F;border-radius:3px;overflow:hidden}
+.film-balken i{display:block;height:100%;width:0;background:#FFC800;transition:width .4s}
 </style>
 </head>
 <body>
@@ -405,6 +424,7 @@ footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
     <a href="#akte">Die Akte</a>
     <a href="#akten">Weitere Fälle</a>
     <a href="#fragen">Häufige Fragen</a>
+    <button class="film-start" id="film-start" type="button" aria-label="Seite abspielen"><span class="lang">▶ Abspielen</span><span class="kurz" aria-hidden="true">▶</span></button>
     <button class="modus" id="modus" type="button" aria-label="Zwischen hellem und dunklem Modus wechseln">
       <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg>
     </button>
@@ -1306,6 +1326,91 @@ function start(){
 try{if(!window.THREE)throw new Error('three fehlt');start()}
 catch(e){$('#d3-ersatz').hidden=false;console.error(e)}
 }
+</script>
+
+<div class="film-schleier" id="film-schleier" hidden role="dialog" aria-modal="true" aria-label="Fall abspielen">
+  <div class="innen">
+    <button class="film-gross" id="film-los" type="button">▶ Fall abspielen</button>
+    <p>Einfach zuschauen, die Seite läuft von selbst. Unten im Bild können Sie jederzeit anhalten.</p>
+    <button class="film-selbst" id="film-selbst" type="button">Lieber selbst durchblättern</button>
+  </div>
+</div>
+<div class="film-leiste" id="film-leiste" hidden>
+  <button id="film-pause" type="button">⏸ Anhalten</button>
+  <div class="film-balken" aria-hidden="true"><i id="film-stand"></i></div>
+  <button class="film-zu" id="film-zu" type="button" aria-label="Abspielen beenden">✕</button>
+</div>
+<script>
+(function(){
+  var leiste=document.getElementById('film-leiste'),pauseK=document.getElementById('film-pause'),stand=document.getElementById('film-stand');
+  var schleier=document.getElementById('film-schleier');
+  var laeuft=false,lauf=0,ende=false;
+  function schmal(){return innerWidth<=860}
+  function absY(el){return el.getBoundingClientRect().top+scrollY}
+  function lesezeit(el){var w=(el?el.textContent:'').trim().split(/\s+/).length;return Math.min(12000,Math.max(4500,w/3.2*1000+1800))}
+  function q(s){return [].slice.call(document.querySelectorAll(s))}
+  function stopps(){
+    var ih=innerHeight,l=[];
+    var kopf=document.querySelector('.kopf');
+    l.push({y:0,t:lesezeit(kopf)});
+    var t=document.getElementById('bau');if(t)l.push({y:absY(t)-ih*.12,t:lesezeit(t)});
+    q('.d3-schritt').forEach(function(el){var hh=el.offsetHeight;l.push({y:absY(el)-(ih*.6-hh*(schmal()?.75:.85)),t:lesezeit(el.querySelector('.d3-karte')||el)})});
+    var a=document.getElementById('akte');if(a)l.push({y:absY(a)-ih*.12,t:lesezeit(a)});
+    var bu=document.getElementById('buehne');
+    q('.szene').forEach(function(el){
+      var k=el.querySelector('.karte')||el,t=lesezeit(k);
+      if(!schmal()||!bu){l.push({y:absY(el)+el.offsetHeight/2-ih/2,t:t});return}
+      // Handy: Karte unter der klebenden Bühne zeigen, lange Karten in Etappen
+      var oben=(parseFloat(getComputedStyle(bu).top)||0)+bu.offsetHeight+8,platz=Math.max(160,ih-oben-90);
+      var y0=absY(k)-oben,teile=Math.max(1,Math.ceil(k.offsetHeight/platz));
+      for(var n=0;n<teile;n++)l.push({y:y0+n*platz*.92,t:Math.max(3500,t/teile)});
+    });
+    ['akten','pruefung','kontakt'].forEach(function(id){var e=document.getElementById(id);if(e)l.push({y:absY(e)-ih*.08,t:id==='kontakt'?0:7000})});
+    var max=document.documentElement.scrollHeight-ih;
+    l.forEach(function(s){s.y=Math.max(0,Math.min(max,Math.round(s.y)))});
+    return l;
+  }
+  function gleiten(ziel,fertig,nr){
+    var von=scrollY,weg=ziel-von,dauer=Math.min(3200,Math.max(900,Math.abs(weg)*1.1)),t0=performance.now();
+    function f(jetzt){
+      if(nr!==lauf)return;
+      var p=Math.min(1,(jetzt-t0)/dauer),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+      scrollTo({top:von+weg*e,behavior:'instant'});
+      if(p<1)requestAnimationFrame(f);else fertig();
+    }
+    requestAnimationFrame(f);
+  }
+  function weiter(){
+    var l=stopps(),i=0,nr=++lauf;
+    while(i<l.length-1&&l[i].y<=scrollY+8)i++;
+    if(scrollY<8)i=0;
+    function schritt(){
+      if(nr!==lauf)return;
+      stand.style.width=Math.round(i/(l.length-1)*100)+'%';
+      gleiten(l[i].y,function(){
+        if(i>=l.length-1){fertig();return}
+        var w=l[i].t;i++;
+        setTimeout(schritt,w);
+      },nr);
+    }
+    schritt();
+  }
+  function fertig(){laeuft=false;ende=true;lauf++;stand.style.width='100%';pauseK.textContent='↺ Von vorn'}
+  function start(){schleier.hidden=true;leiste.hidden=false;laeuft=true;ende=false;pauseK.textContent='⏸ Anhalten';weiter()}
+  function halt(){if(!laeuft)return;laeuft=false;lauf++;pauseK.textContent='▶ Weiter'}
+  pauseK.addEventListener('click',function(){
+    if(ende){scrollTo({top:0,behavior:'instant'});start();return}
+    if(laeuft)halt();else{laeuft=true;pauseK.textContent='⏸ Anhalten';weiter()}
+  });
+  document.getElementById('film-zu').addEventListener('click',function(){halt();leiste.hidden=true});
+  document.getElementById('film-start').addEventListener('click',function(){scrollTo({top:0,behavior:'instant'});start()});
+  document.getElementById('film-los').addEventListener('click',start);
+  document.getElementById('film-selbst').addEventListener('click',function(){schleier.hidden=true});
+  // Eingriff von Hand hält den Film an
+  ['wheel','touchmove'].forEach(function(ev){addEventListener(ev,halt,{passive:true})});
+  addEventListener('keydown',function(e){if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].indexOf(e.key)>-1&&!leiste.contains(document.activeElement))halt()});
+  if(/[?&]abspielen=1/.test(location.search)){schleier.hidden=false;document.getElementById('film-los').focus()}
+})();
 </script>
 </body>
 </html>
