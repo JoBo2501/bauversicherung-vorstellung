@@ -4,59 +4,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Bauversicherungsrecht – für Steffen</title>
-<meta name="claude:search" content="Kurzer Brief an einen Kollegen mit der Bitte, den ersten Entwurf einer Kanzlei-Landingpage zum Bauversicherungsrecht anzusehen, und drei konkreten Aufgaben für ihn. Rohbau-Stil in Betongrau, Schwarz und Signalgelb.">
+<title>Bauversicherungsrecht – erster Entwurf</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 <style>
-:root{--papier:#ECECEA;--papier2:#E0E0DC;--tinte:#161718;--leise:#55585C;--linie:#B9BBBD;--rot:#C2231B;--gelb:#FFC800;color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--papier:#1B1C1E;--papier2:#26282A;--tinte:#EDEDEA;--leise:#B9BBBD;--linie:#46494D;--rot:#FF5C4F}}
+:root{--papier:#F4F3EF;--tinte:#1D1E20;--leise:#5E6166;--linie:#CFCFCA;--rot:#C2231B;--gelb:#FFC800;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--papier:#1B1C1E;--tinte:#EDEDEA;--leise:#B0B2B4;--linie:#3E4145;--rot:#FF5C4F}}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--papier);color:var(--tinte);font:18px/1.6 "Source Serif 4",Georgia,serif}
-h1,h2,.probe,.leiste,.knopf,.aufgabe b,.notiz{font-family:Archivo,system-ui,sans-serif;font-stretch:78%}
-.probe{background:#161718;color:#ECECEA;font-size:.8rem;font-weight:500;padding:.45rem clamp(1rem,4vw,3rem);border-bottom:6px solid;border-image:repeating-linear-gradient(-45deg,#FFC800 0 9px,#161718 9px 18px) 6}
-.leiste{padding:.8rem clamp(1rem,4vw,3rem);font-weight:700}
-.leiste span{display:block;font-weight:400;font-size:.75rem;color:var(--leise)}
-main{max-width:40rem;padding:clamp(2rem,6vw,4rem) clamp(1rem,4vw,3rem) 4rem}
-h1{font-size:clamp(2.2rem,3vw + 1.2rem,3.4rem);line-height:1.04;margin:0 0 1.2rem;font-weight:700}
-p{margin:0 0 1rem}
-.gross{margin:2rem 0 .6rem}
-.knopf{display:inline-flex;align-items:center;min-height:56px;background:var(--gelb);color:#161718;font-weight:700;font-size:1.25rem;padding:.8rem 1.4rem;border-radius:3px;text-decoration:none;box-shadow:6px 6px 0 rgba(0,0,0,.15);transition:transform .15s}
-.knopf:hover{transform:translate(-2px,-2px)}
-a:focus-visible{outline:3px solid var(--gelb);outline-offset:3px}
-.notiz{font-size:.88rem;color:var(--leise)}
-h2{font-size:1.9rem;line-height:1.1;margin:3.5rem 0 1rem;font-weight:700}
-.aufgaben{list-style:none;padding:0;margin:0;counter-reset:a}
-.aufgabe{counter-increment:a;position:relative;padding:1rem 0 1rem 3.4rem;border-top:1.5px solid var(--tinte)}
-.aufgabe::before{content:counter(a);position:absolute;left:0;top:1rem;width:2.3rem;height:2.3rem;background:var(--tinte);color:var(--papier);display:grid;place-items:center;font:700 1.15rem/1 Archivo,sans-serif}
-.aufgabe b{display:block;font-size:1.25rem;line-height:1.2;margin-bottom:.25rem}
-.aufgabe p{margin:0}
-.pm{display:inline-block;font:600 .65rem/1 Archivo,sans-serif;padding:.28em .45em;margin:0 .15em;border:1.2px solid var(--rot);color:var(--rot);border-radius:2px;vertical-align:.2em}
-.gruss{margin-top:3rem}
-@media(prefers-reduced-motion:reduce){.knopf{transition:none}.knopf:hover{transform:none}}
+body{margin:0;background:var(--papier);color:var(--tinte);font:19px/1.65 "Source Serif 4",Georgia,serif}
+main{max-width:36rem;margin:0 auto;padding:clamp(2.5rem,8vw,5rem) 1.25rem 4rem}
+p{margin:0 0 1.1rem}
+ul{margin:0 0 1.4rem;padding-left:1.2rem}
+li{margin:0 0 .7rem;padding-left:.2rem}
+.knopf-zeile{margin:1.8rem 0 2rem}
+.knopf{display:inline-block;background:var(--gelb);color:#161718;font:600 1.05rem/1 Archivo,system-ui,sans-serif;padding:1rem 1.4rem;border-radius:4px;text-decoration:none}
+.knopf:hover{filter:brightness(.95)}
+.knopf:focus-visible{outline:3px solid var(--tinte);outline-offset:3px}
+.pm{display:inline-block;font:600 .65rem/1 Archivo,sans-serif;padding:.28em .45em;border:1.2px solid var(--rot);color:var(--rot);border-radius:2px;vertical-align:.15em}
+.fuss{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--linie);font:400 .8rem/1.4 Archivo,sans-serif;color:var(--leise)}
 </style>
 </head>
 <body>
-<div class="probe">Interner Entwurf, nicht öffentlich.</div>
-<div class="leiste">BORCK BÖTTCHER LEGAL<span>Bauversicherungsrecht</span></div>
 <main>
-  <h1>Steffen, schau dir mal unseren ersten Entwurf an.</h1>
-  <p>Unsere Seite für Bauversicherungsrecht hat eine erste Form: Bauschäden, bei denen die Versicherung eine Rolle spielt, bundesweit, für Bauunternehmer, Bauherren und Versicherer.</p>
-  <p>Was uns ausmacht: Wir decken zu zweit beides ab, du den Bau, ich die Police. Das soll man auf der Seite sehen. Deshalb beginnt sie mit einem Baufall, den man Schritt für Schritt entstehen sieht.</p>
-  <p>Den Versicherungsteil kann ich selbst prüfen. Ob der Bau stimmt, siehst du besser als ich.</p>
+  <p>Hallo Steffen,</p>
+  <p>wir hatten ja mal überlegt, mit dem Bauversicherungsrecht etwas Eigenes zu machen. Ich hab mal einen ersten Entwurf für eine Seite zusammengestellt, damit wir etwas vor uns haben, über das wir reden können.</p>
+  <p>Die Idee ist einfach: Bei Bauschäden geht es fast immer um zwei Dinge, den Bau und die Versicherung. Du kennst dich mit dem Bau aus, ich mit den Policen. Das soll man auf der Seite merken.</p>
+  <p>Schau es dir in Ruhe an, wenn du zehn Minuten hast. Du musst nichts weiter tun: Auf „Abspielen“ drücken, dann läuft es von allein durch.</p>
 
-  <p class="gross"><a class="knopf" href="https://jobo2501.github.io/bauversicherung-vorstellung/probeseite.html?abspielen=1">▶ Entwurf abspielen</a></p>
-  <p class="notiz">Einfach draufdrücken, dann noch einmal auf „Fall abspielen“, und zuschauen. Die Seite läuft von selbst, etwa zehn Minuten. Anhalten kannst du jederzeit unten im Bild. Der Fall ist erfunden.</p>
+  <p class="knopf-zeile"><a class="knopf" href="https://jobo2501.github.io/bauversicherung-vorstellung/probeseite.html?abspielen=1">Entwurf ansehen</a></p>
 
-  <h2>Wo es auf dich ankommt</h2>
-  <ol class="aufgaben">
-    <li class="aufgabe"><b>Stimmt der Bau?</b><p>Die Stellen mit der roten Marke <span class="pm">BÖ</span> sind für dich: Höhe der Abdichtung an der Attika, die undichte Ecke, der fehlende Notüberlauf, der Einwand des Dachdeckers und wer am Ende wofür haftet. Ein kurzes „passt“ oder „so nicht“ reicht.</p></li>
-    <li class="aufgabe"><b>Was fehlt aus deinem Alltag?</b><p>Welche Fälle hast du ständig, die hier nicht vorkommen? Und klingt die Technik echt, oder merkt man, dass ein Versicherungsrechtler sie geschrieben hat?</p></li>
-    <li class="aufgabe"><b>Du auf der Seite.</b><p>Prüf bitte deinen Eintrag unter „Zwei Fachrichtungen an einem Tisch“. Und schreib mir einen Satz von dir, mit deinem Namen: Was schaust du dir bei einem Bauschaden zuerst an?</p></li>
-  </ol>
+  <p>Drei Dinge würden mich interessieren:</p>
+  <ul>
+    <li>Stimmt das Bautechnische? Wo ich mir nicht sicher war, steht ein rotes <span class="pm">BÖ</span>.</li>
+    <li>Was fehlt? Welche Fälle hast du ständig, die da nicht vorkommen?</li>
+    <li>Passt, was über dich drinsteht? Und wenn du magst, ein Satz von dir: Worauf schaust du bei einem Bauschaden als Erstes?</li>
+  </ul>
+  <p>Ist alles noch roh, sag ruhig ehrlich, was du denkst. Lass uns danach einfach mal kurz drüber reden.</p>
+  <p>Viele Grüße<br>Joachim</p>
 
-  <p class="gruss">Danke dir!<br>Joachim</p>
+  <p class="fuss">Nur für uns, nicht öffentlich. Der Fall im Entwurf ist erfunden.</p>
 </main>
 </body>
 </html>
