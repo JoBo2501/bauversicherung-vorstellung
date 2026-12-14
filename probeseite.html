@@ -364,6 +364,34 @@ footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
   *,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation:none!important}
   html{scroll-behavior:auto}
 }
+
+/* ===== 3D-Einleitung ===== */
+:root{--d3-tinte:#161718;--d3-linie:#AEB0B2;--d3-beton:#C9CAC7;--d3-gelb:#FFC800;--d3-daemm:#E2DFD6;--d3-bahn:#2B2C2E;--d3-rot:#C2231B;--d3-wasser:#3A7BC8;--d3-orange:#D9650B}
+:root[data-modus="dunkel"]{--d3-tinte:#EDEDEA;--d3-linie:#55585C;--d3-beton:#77797C;--d3-daemm:#5A5B57;--d3-bahn:#0F1011;--d3-rot:#FF5C4F;--d3-orange:#FF8A2B}
+.d3-titel{padding:clamp(3rem,7vw,6rem) clamp(1.2rem,5vw,5rem) 0;max-width:62rem}
+.d3-titel p{max-width:42rem;color:var(--text-leise)}
+.d3-bau{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0 2rem;padding:0 clamp(1.2rem,5vw,5rem)}
+.d3-buehne{position:sticky;top:4rem;height:calc(100vh - 4rem);height:calc(100svh - 4rem);align-self:start}
+.d3-buehne canvas{display:block;width:100%;height:100%}
+.d3-etikett{position:absolute;left:0;top:0;transform:translate(-50%,-130%);background:var(--d3-rot);color:#fff;font:700 .95rem/1.25 var(--f-plan);font-stretch:78%;padding:.45rem .65rem;border-radius:2px;white-space:nowrap;opacity:0;pointer-events:none}
+.d3-etikett small{display:block;font-weight:500;font-size:.8rem}
+.d3-etikett.d3-or{background:var(--d3-orange);color:#161718;transform:translate(-50%,40%)}
+.d3-ersatz{position:absolute;inset:auto 0 40% 0;text-align:center;color:var(--text-leise);font-size:.95rem}
+.d3-schritte{padding:20vh 0 35vh}
+.d3-schritt{min-height:85vh;display:flex;align-items:center}
+.d3-karte{background:var(--papier);border:1.5px solid var(--tinte);padding:1.1rem 1.25rem;max-width:25rem;box-shadow:6px 6px 0 rgba(0,0,0,.12)}
+.d3-karte .d3-nr{font:700 .85rem/1.2 var(--f-plan);font-stretch:78%;color:var(--text-leise);margin-bottom:.2rem}
+.d3-karte h3{font:700 1.45rem/1.1 var(--f-plan);font-stretch:78%;margin:0 0 .45rem}
+.d3-karte p{margin:0}
+.d3-rot{color:var(--d3-rot);font-weight:600}.d3-o{color:var(--d3-orange);font-weight:600}
+@media(max-width:800px){
+ .d3-bau{display:block;padding:0}
+ .d3-buehne{top:3.4rem;height:52vh;height:52svh;z-index:0}
+ .d3-schritte{position:relative;z-index:1;padding:0 1rem 20vh}
+ .d3-schritt{min-height:75vh;align-items:flex-end}
+ .d3-karte{box-shadow:4px 4px 0 rgba(0,0,0,.12)}
+ .d3-etikett{font-size:.85rem}
+}
 </style>
 </head>
 <body>
@@ -402,7 +430,7 @@ footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
     <p class="unter">Wir lesen Bauvertrag und Police zusammen. Fachanwalt für Versicherungsrecht und Fachanwalt für Bau- und Architektenrecht, bundesweit.</p>
     <div class="knoepfe">
       <a class="knopf" href="#pruefung">Ist hier noch etwas zu retten? Prüfung anfragen</a>
-      <a class="knopf zweit" href="#akte">Die Akte aufschlagen ↓</a>
+      <a class="knopf zweit" href="#bau">Den Fall ansehen ↓</a>
     </div>
     <p class="erster-schritt">Für den Anfang reicht das Ablehnungsschreiben. Ein Foto genügt.</p>
   </div>
@@ -419,6 +447,30 @@ footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
       <div><span>Policen</span><span>3</span></div>
     </div>
     <div class="stempel-klein">frei gebildeter Fall</div>
+  </div>
+</section>
+
+<!-- ===== 3D-Einleitung ===== -->
+<div class="d3-titel" id="bau">
+  <h2>Vom Rohbau bis zur undichten Ecke</h2>
+  <p>Scrollen Sie langsam. Das Geschoss entsteht Schicht für Schicht, so wie wir einen Bauschaden lesen: von der Schalung bis zu der einen Stelle, an der das Wasser hereinkam.</p>
+  <p class="hinweis-erfunden">Frei gebildeter Fall „Bürohaus Gartenstraße“, 3. OG und Dach. Vereinfachtes Modell.</p>
+</div>
+<section class="d3-bau" aria-label="3D-Zeichnung vom Rohbau bis zum Schaden">
+  <div class="d3-buehne" id="d3-buehne">
+    <canvas id="d3-bild" aria-label="3D-Zeichnung: ein Geschoss entsteht von der Schalung bis zum Flachdach; an der Attika ist eine Ecke undicht, und im Geschoss darunter breitet sich der Wasserschaden aus."></canvas>
+    <div class="d3-etikett" id="d3-etikett">6 cm statt 15 cm<small>Formteil Notüberlauf fehlt</small></div>
+    <div class="d3-etikett d3-or" id="d3-etikett2">Schaden an anderem<small>Estrich, Wände, Elektro</small></div>
+    <p class="d3-ersatz" id="d3-ersatz" hidden>Die 3D-Zeichnung konnte in diesem Browser nicht geladen werden.</p>
+  </div>
+  <div class="d3-schritte">
+    <div class="d3-schritt"><div class="d3-karte"><div class="d3-nr">Schritt 1 von 7</div><h3>Die Schalung steht.</h3><p>Schalungstafeln für die Wände im 3. OG. Was hier schief steht, steht später schief im Beton.</p></div></div>
+    <div class="d3-schritt"><div class="d3-karte"><div class="d3-nr">Schritt 2 von 7</div><h3>Der Beton läuft ein.</h3><p>25 cm Stahlbeton. Nach dem Ausschalen sieht man nur noch die Wand, nicht mehr, wie sie entstanden ist.</p></div></div>
+    <div class="d3-schritt"><div class="d3-karte"><div class="d3-nr">Schritt 3 von 7</div><h3>Stützen und Deckenschalung.</h3><p>Bis die Dachdecke selbst trägt, tragen Stützen und Schalungstische sie.</p></div></div>
+    <div class="d3-schritt"><div class="d3-karte"><div class="d3-nr">Schritt 4 von 7</div><h3>Die Dachdecke.</h3><p>Betoniert, ausgeschalt, das Geschoss steht. Der Schaden entsteht eine Schicht höher.</p></div></div>
+    <div class="d3-schritt"><div class="d3-karte"><div class="d3-nr">Schritt 5 von 7</div><h3>Das Flachdach.</h3><p>Attika, Dämmung, Abdichtung. An der Attika wird die Abdichtung 15 cm hochgeführt. <span class="pm" title="Herr Böttcher prüft: Anschlusshöhe">BÖ</span></p></div></div>
+    <div class="d3-schritt"><div class="d3-karte"><div class="d3-nr">Schritt 6 von 7</div><h3>Die eine Ecke.</h3><p>Hier sind es 6 cm, und am Notüberlauf fehlt das Formteil. <span class="pm" title="Herr Böttcher prüft: Schadenbild">BÖ</span> Eine Nacht Starkregen genügt.</p></div></div>
+    <div class="d3-schritt"><div class="d3-karte"><div class="d3-nr">Schritt 7 von 7</div><h3>Zwei Farben.</h3><p><span class="d3-rot">Rot</span> ist der Mangel: die Ecke. <span class="d3-o">Orange</span> ist der Schaden an Leistungen, die mangelfrei waren: Estrich, Wände, Leitungen. Wie es weitergeht, zeigt die Akte.</p></div></div>
   </div>
 </section>
 
@@ -1057,6 +1109,203 @@ footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
     document.querySelectorAll('.regler .teile span').forEach(function(s){s.classList.toggle('gedeckt',v>=+s.dataset.ab)})}
   de.addEventListener('input',stufe); stufe();
 })();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const seg=(s,a,b)=>clamp((s-a)/(b-a));
+const weich=t=>t*t*(3-2*t);
+const ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=$('#d3-bild'),buehne=$('#d3-buehne'),etikett=$('#d3-etikett'),etikett2=$('#d3-etikett2'),schritte=[...document.querySelectorAll('.d3-schritt')];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue('--d3-'+n).trim();
+
+function start(){
+  const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  R.setPixelRatio(Math.min(devicePixelRatio,2));
+  const S=new THREE.Scene();
+  const K=new THREE.PerspectiveCamera(34,1,.05,200);
+  S.add(new THREE.HemisphereLight(0xffffff,0x9a9a9a,.95));
+  const sonne=new THREE.DirectionalLight(0xffffff,.45);sonne.position.set(9,16,12);S.add(sonne);
+
+  const alle=[],F={};
+  function teil(w,h,d,x,y,z,key,{kante='tinte',op=1}={}){
+    const g=new THREE.BoxGeometry(w,h,d);g.translate(0,h/2,0);
+    const mm=new THREE.MeshLambertMaterial({transparent:true,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
+    const lm=new THREE.LineBasicMaterial({transparent:true});
+    const grp=new THREE.Group();grp.add(new THREE.Mesh(g,mm));grp.add(new THREE.LineSegments(new THREE.EdgesGeometry(g),lm));
+    grp.position.set(x,y,z);S.add(grp);
+    const o={grp,mm,lm,key,kante,op,x,y,z};alle.push(o);return o;
+  }
+  function stell(o,{sy=1,op=1,dx=0,dy=0,dz=0}={}){
+    o.grp.visible=op>.004&&sy>.004;
+    o.grp.scale.y=Math.max(sy,.001);
+    o.mm.opacity=op*o.op;o.lm.opacity=op;
+    o.mm.depthWrite=o.mm.opacity>.95;
+    o.grp.position.set(o.x+dx,o.y+dy,o.z+dz);
+  }
+  function faerben(){
+    for(const k of ['tinte','linie','beton','gelb','daemm','bahn','rot','wasser','orange'])F[k]=new THREE.Color(css(k));
+    for(const o of alle){o.mm.color.copy(F[o.key]);o.lm.color.copy(F[o.kante])}
+  }
+
+  // Bestand darunter: 2. OG
+  const bestand=teil(12,3,8,0,-3.25,0,'beton',{kante:'linie',op:.3});
+  const boden=teil(12,.25,8,0,-.25,0,'beton');
+
+  // Wände 3. OG
+  const waende=[teil(12,3,.25,0,0,3.875,'beton'),teil(12,3,.25,0,0,-3.875,'beton'),teil(.25,3,7.5,-5.875,0,0,'beton'),teil(.25,3,7.5,5.875,0,0,'beton')];
+
+  // Wandschalung beidseitig
+  const tafeln=[];
+  function reihe(entlangX,fest,von,bis,normal){
+    const len=bis-von,n=Math.ceil(len/2.4),w=len/n;
+    for(let i=0;i<n;i++){
+      const m=von+w*(i+.5);
+      const o=entlangX?teil(w-.03,3.1,.07,m,0,fest,'gelb'):teil(.07,3.1,w-.03,fest,0,m,'gelb');
+      o.nx=entlangX?0:normal;o.nz=entlangX?normal:0;tafeln.push(o);
+    }
+  }
+  reihe(true,4.04,-6.1,6.1,1);reihe(true,3.71,-5.75,5.75,-1);
+  reihe(true,-4.04,-6.1,6.1,-1);reihe(true,-3.71,-5.75,5.75,1);
+  reihe(false,-6.04,-4.1,4.1,-1);reihe(false,-5.71,-3.75,3.75,1);
+  reihe(false,6.04,-4.1,4.1,1);reihe(false,5.71,-3.75,3.75,-1);
+  tafeln.forEach((o,i)=>o.verz=((Math.atan2(o.z,o.x)+Math.PI)/(2*Math.PI)+i*.013)%1);
+
+  // Stützen und Deckentisch
+  const stuetzen=[];
+  for(const x of [-4.3,-1.45,1.45,4.3])for(const z of [-2.5,0,2.5])stuetzen.push(teil(.09,2.93,.09,x,0,z,'tinte'));
+  const tisch=teil(11.4,.07,7.4,0,2.93,0,'gelb');
+
+  // Dachdecke
+  const decke=teil(12,.25,8,0,3,0,'beton');
+
+  // Attika mit Notüberlauf vorn rechts
+  const attika=[
+    teil(10.6,.6,.25,-.7,3.25,3.875,'beton'),
+    teil(.4,.25,.25,4.8,3.25,3.875,'beton'),
+    teil(.4,.1,.25,4.8,3.75,3.875,'beton'),
+    teil(1,.6,.25,5.5,3.25,3.875,'beton'),
+    teil(12,.6,.25,0,3.25,-3.875,'beton'),
+    teil(.25,.6,7.5,-5.875,3.25,0,'beton'),
+    teil(.25,.6,7.5,5.875,3.25,0,'beton')];
+  const daemm=teil(11.5,.2,7.5,0,3.25,0,'daemm');
+  const bahn=teil(11.5,.02,7.5,0,3.45,0,'bahn');
+  const hoch=[
+    teil(10.3,.15,.012,-.6,3.47,3.744,'bahn'),
+    teil(11.5,.15,.012,0,3.47,-3.744,'bahn'),
+    teil(.012,.15,7.5,-5.744,3.47,0,'bahn'),
+    teil(.012,.15,6.3,5.744,3.47,-.6,'bahn')];
+  const ecke=[teil(1.2,.06,.012,5.15,3.47,3.744,'bahn'),teil(.012,.06,1.2,5.744,3.47,3.15,'bahn')];
+  const formteil=teil(.4,.25,.3,4.8,3.5,3.875,'rot',{kante:'rot',op:0});
+  const wasser=teil(1,.012,1,0,3.472,0,'wasser',{kante:'wasser',op:.7});
+
+  // Schritt 7: Wasserweg nach unten und Schaden im 3. OG
+  const lauf=teil(.07,3.2,.07,5.6,0,3.6,'wasser',{kante:'wasser',op:.8});
+  const estrich=teil(11.4,.08,7.4,0,0,0,'orange',{kante:'orange',op:.85});
+  const wandfuss=[teil(5,.45,.03,3.2,0,3.72,'orange',{kante:'orange',op:.75}),teil(.03,.45,4,5.72,0,1.75,'orange',{kante:'orange',op:.75})];
+
+  faerben();
+
+  const ziel=new THREE.Vector3(),pos=new THREE.Vector3(),p2=new THREE.Vector3(),z2=new THREE.Vector3(),p3=new THREE.Vector3(),z3=new THREE.Vector3();
+  const punkt=new THREE.Vector3(5.45,3.56,3.74),punkt2=new THREE.Vector3(1.6,.1,1.6);
+  let breite=1,hoehe=1;
+
+  function zeichne(s){
+    const sieben=weich(seg(s,6.02,6.4));
+    const durch=1-.78*sieben;
+    // 1 Schalung
+    for(const o of tafeln){
+      const t=weich(seg(s,.12+o.verz*.55,.42+o.verz*.55));
+      const raus=weich(seg(s,2.02,2.5));
+      stell(o,{op:t*(1-raus),dy:(1-t)*2.6,dx:o.nx*raus*1.6,dz:o.nz*raus*1.6});
+    }
+    // 2 Beton Wände
+    const wb=weich(seg(s,1.1,1.85));
+    waende.forEach((o,i)=>stell(o,{sy:wb,op:wb>0?(i===0||i===3?durch:1-.4*sieben):0}));
+    // 3 Stützen, Tisch
+    const st=weich(seg(s,2.4,2.85)),tt=weich(seg(s,2.65,2.98)),weg=weich(seg(s,3.65,3.95));
+    stuetzen.forEach(o=>stell(o,{sy:st,op:st*(1-weg)}));
+    stell(tisch,{op:tt*(1-weg),dy:(1-tt)*1.2});
+    // 4 Decke
+    const dk=weich(seg(s,3.05,3.55));
+    stell(decke,{sy:dk,op:dk>0?durch:0});
+    // 5 Dach
+    const at=weich(seg(s,4.02,4.3)),dm=weich(seg(s,4.3,4.55)),bh=weich(seg(s,4.55,4.75)),hc=weich(seg(s,4.75,4.95));
+    attika.forEach(o=>stell(o,{sy:at,op:at>0?durch:0}));
+    stell(daemm,{sy:dm,op:dm>0?durch:0});
+    stell(bahn,{op:bh*durch});
+    hoch.forEach(o=>stell(o,{sy:hc,op:hc*durch}));
+    const rt=weich(seg(s,5.45,5.7));
+    ecke.forEach(o=>{stell(o,{sy:hc,op:hc});o.mm.color.copy(F.bahn).lerp(F.rot,rt);o.lm.color.copy(F.tinte).lerp(F.rot,rt)});
+    stell(formteil,{op:weich(seg(s,5.5,5.75))});
+    const wt=weich(seg(s,5.6,6));
+    wasser.grp.visible=wt>.004;
+    wasser.grp.scale.set(Math.max(wt*1.5,.001),1,Math.max(wt*1.1,.001));
+    wasser.grp.position.set(5.75-.75*wt,3.472,3.75-.55*wt);
+    wasser.mm.opacity=.55*wt*durch;wasser.lm.opacity=wt*durch;
+    // 7 Schaden darunter
+    const lf=weich(seg(s,6.05,6.25));
+    stell(lauf,{sy:lf,op:lf,dy:3.2*(1-lf)});
+    const es=weich(seg(s,6.15,6.5));
+    estrich.grp.visible=es>.004;
+    estrich.grp.scale.set(Math.max(es,.001),1,Math.max(es,.001));
+    estrich.grp.position.set(5.7-5.7*es,0,3.7-3.7*es);
+    estrich.mm.opacity=.85*es;estrich.lm.opacity=es;
+    const wf=weich(seg(s,6.25,6.5));
+    wandfuss.forEach(o=>stell(o,{sy:wf,op:wf}));
+    stell(boden,{op:1});stell(bestand,{op:1});
+    // Kamera
+    const a=.42+s*.06,asp=breite/hoehe,halb=Math.min(17,Math.atan(Math.tan(17*Math.PI/180)*asp)*180/Math.PI),r=7.6/Math.sin(halb*Math.PI/180);
+    pos.set(Math.sin(a)*r*.9,r*.42,Math.cos(a)*r*.9);ziel.set(0,1.1,0);
+    const k=weich(seg(s,5,5.6));
+    p2.set(3.15,4.75,1.05);z2.set(5.35,3.5,3.45);
+    if(asp<1)p2.set(2.7,5.1,.4);
+    const a3=.78;
+    p3.set(Math.sin(a3)*r*.85,r*.6,Math.cos(a3)*r*.85);z3.set(1.2,.6,.8);
+    if(asp<1)z3.set(1,-2.4,.6);
+    K.position.lerpVectors(pos,p2,k).lerp(p3,sieben);
+    const blick=ziel.clone().lerp(z2,k).lerp(z3,sieben);
+    K.lookAt(blick);
+    R.render(S,K);
+    // Etiketten
+    const et=seg(s,5.6,5.8);
+    if(et>0){const v=punkt.clone().project(K);etikett.style.left=((v.x+1)/2*breite)+'px';etikett.style.top=((1-v.y)/2*hoehe)+'px'}
+    etikett.style.opacity=et;
+    const e2=seg(s,6.4,6.55);
+    if(e2>0){const v=punkt2.clone().project(K);etikett2.style.left=((v.x+1)/2*breite)+'px';etikett2.style.top=((1-v.y)/2*hoehe)+'px'}
+    etikett2.style.opacity=e2;
+  }
+
+  let zielS=0,ist=0,laeuft=false;
+  function messen(){
+    const c=innerHeight*.6;let s=0;
+    for(const el of schritte){const r=el.getBoundingClientRect();s+=clamp((c-r.top)/r.height)}
+    zielS=s;
+  }
+  function tick(){
+    ist=ruhig?zielS:ist+(zielS-ist)*.12;
+    if(Math.abs(zielS-ist)<.0005)ist=zielS;
+    zeichne(ist);
+    if(ist!==zielS)requestAnimationFrame(tick);else laeuft=false;
+  }
+  function anstoss(){if(!laeuft){laeuft=true;requestAnimationFrame(tick)}}
+  addEventListener('scroll',()=>{messen();anstoss()},{passive:true});
+  const groesse=new ResizeObserver(()=>{
+    breite=buehne.clientWidth;hoehe=buehne.clientHeight;
+    R.setSize(breite,hoehe,false);K.aspect=breite/hoehe;K.updateProjectionMatrix();
+    messen();zeichne(ist);
+  });
+  groesse.observe(buehne);
+  const farbwechsel=new MutationObserver(()=>{faerben();zeichne(ist)});
+  farbwechsel.observe(document.documentElement,{attributes:true,attributeFilter:['data-modus']});
+  messen();ist=zielS;zeichne(ist);
+}
+
+try{if(!window.THREE)throw new Error('three fehlt');start()}
+catch(e){$('#d3-ersatz').hidden=false;console.error(e)}
+}
 </script>
 </body>
 </html>
