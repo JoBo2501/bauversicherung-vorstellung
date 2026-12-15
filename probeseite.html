@@ -332,11 +332,44 @@ h1,h2,h3{font-family:var(--f-plan);font-weight:350;letter-spacing:-.01em;line-he
 .team{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,4rem)}
 /* Porträts direkt unter dem Einstieg */
 .kopf .paar{position:relative}
-.team-bild{position:relative;margin:0}
-.team-bild img{display:block;width:100%;height:auto;border-bottom:6px solid var(--akzent)}
-.team-bild figcaption{display:grid;grid-template-columns:1fr 1fr;gap:.9rem 1.2rem;padding-top:.9rem;font:400 clamp(.8rem,.4vw + .7rem,.98rem)/1.4 var(--f-plan);color:var(--text-leise)}
-.team-bild b{display:block;font-size:1.2em;font-weight:600;color:var(--tinte);margin-bottom:.2rem}
-.team-bild small{grid-column:1/-1;font-size:.8rem}
+.duo{position:relative;margin:0}
+.duo-bild{position:relative;overflow:hidden;background:#161718;border-bottom:6px solid var(--akzent);--naht:51.3%}
+.duo-h{position:absolute;inset:0}
+.duo-h.l{clip-path:inset(0 calc(100% - var(--naht)) 0 0)}
+.duo-h.r{clip-path:inset(0 0 0 var(--naht))}
+.duo-h img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.duo-portraets .duo-bild{--naht:50%}
+.duo-portraets .duo-h.l img{width:50%}.duo-portraets .duo-h.r img{left:50%;width:50%}
+.duo-h svg{position:absolute;top:0;height:100%;width:51.3%;background:#161718;fill:none;stroke:#D8D6CF;stroke-width:2.2;opacity:0}
+.duo-h.l svg{left:0}.duo-h.r svg{right:0;width:48.8%}
+.duo svg .g{stroke:#FFC800;stroke-width:5}
+.duo-naht{position:absolute;top:0;bottom:0;left:var(--naht);width:6px;margin-left:-3px;background:#FFC800;transform:scaleY(0)}
+.duo-plus{position:absolute;left:var(--naht);top:50%;width:3.4rem;height:3.4rem;margin:-1.7rem 0 0 -1.7rem;border-radius:50%;background:#FFC800;color:#161718;font:700 2.4rem/3.3rem var(--f-plan);text-align:center;opacity:0}
+.duo-worte{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
+.duo-wort{background:#FFC800;color:#161718;font:600 clamp(.95rem,.5vw + .75rem,1.2rem)/1 var(--f-plan);padding:.6em .7em}
+.duo-satz{margin:.9rem 0 0;font:700 clamp(1.25rem,1vw + .9rem,1.7rem)/1.15 Archivo,sans-serif;font-stretch:78%;color:var(--tinte)}
+.duo figcaption{display:grid;grid-template-columns:1fr 1fr;gap:.9rem 1.2rem;padding-top:.8rem;font:400 clamp(.8rem,.4vw + .7rem,.98rem)/1.4 var(--f-plan);color:var(--text-leise)}
+.duo figcaption b{display:block;font-size:1.2em;font-weight:600;color:var(--tinte);margin-bottom:.2rem}
+@media (prefers-reduced-motion:no-preference){
+.duo.wartet .duo-h,.duo.wartet .duo-wort,.duo.wartet .duo-satz{opacity:0}
+.duo.los .duo-h.l{animation:duo-l 5.2s cubic-bezier(.3,.8,.3,1) both}
+.duo.los .duo-h.r{animation:duo-r 5.2s cubic-bezier(.3,.8,.3,1) both}
+.duo.los .duo-h svg{animation:duo-plan 5.2s linear both}
+.duo.los .duo-h svg path{stroke-dasharray:1;stroke-dashoffset:1;animation:duo-strich 1.3s ease-out .2s both}
+.duo.los .duo-h.r svg path{animation-delay:1.3s}
+.duo.los .duo-wort.l{animation:duo-da .4s .5s both}
+.duo.los .duo-wort.r{animation:duo-da .4s 1.6s both}
+.duo.los .duo-naht{animation:duo-naht 1.9s 3.7s both}
+.duo.los .duo-plus{animation:duo-plus 1.9s 3.7s both}
+.duo.los .duo-satz{animation:duo-da .6s 4.6s both}
+}
+@keyframes duo-l{0%,60%{transform:translateX(-5%)}78%,100%{transform:none}}
+@keyframes duo-r{0%{transform:translateX(5%);opacity:0}20%{opacity:0}26%,60%{transform:translateX(5%);opacity:1}78%,100%{transform:none}}
+@keyframes duo-plan{0%,46%{opacity:1}60%,100%{opacity:0}}
+@keyframes duo-strich{to{stroke-dashoffset:0}}
+@keyframes duo-da{from{opacity:0}to{opacity:1}}
+@keyframes duo-naht{0%{transform:scaleY(0)}20%,65%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+@keyframes duo-plus{0%{opacity:0;transform:scale(.4)}20%,65%{opacity:1;transform:none}100%{opacity:0;transform:none}}
 .kopf .dach{font:600 clamp(.92rem,.4vw + .8rem,1.1rem)/1.35 var(--f-plan);color:var(--tinte);margin:0 0 1rem;padding-left:.8rem;border-left:5px solid var(--akzent)}
 .kopf .fuerwen{font:400 .98rem/1.5 var(--f-plan);color:var(--text-leise);margin:1.3rem 0 0;max-width:34rem}
 .kopf .fuerwen+.fuerwen{margin-top:.5rem}
@@ -491,12 +524,17 @@ footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
     <p class="fuerwen"><b>Für</b> Bauunternehmen und Handwerk, Bauherren und Bauträger, Architekten und Ingenieure, Versicherer und Makler.</p>
     <p class="fuerwen"><b>Sie sind Versicherer?</b> Wir prüfen Deckung, Ausschlüsse und Regress.</p>
   </div>
-    <figure class="team-bild" id="anwaelte">
-      <img src="team-ki.jpg" width="1400" height="939" alt="Steffen Böttcher und Joachim Borck nebeneinander, mit KI erstelltes Bild">
+    <figure class="duo duo-team" id="anwaelte">
+      <div class="duo-worte"><span class="duo-wort l">Baurecht</span><span class="duo-wort r">Versicherungsrecht</span></div>
+      <div class="duo-bild" style="aspect-ratio:2000/1342">
+        <div class="duo-h l"><img src="team-ki-2.jpg" alt="Steffen Böttcher und Joachim Borck nebeneinander, mit KI erstelltes Bild"><svg viewBox="0 0 510 670" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path pathLength="1" d="M110 560V210H420V560"/><path pathLength="1" d="M70 560H460"/><path pathLength="1" d="M110 326H420M110 443H420"/><path pathLength="1" d="M95 210V185H435V210"/><path pathLength="1" d="M150 245h55v50h-55zM325 245h55v50h-55zM150 362h55v50h-55zM325 362h55v50h-55zM150 480h55v50h-55z"/><path pathLength="1" d="M300 560V470H385V560"/><path pathLength="1" d="M70 210V560M62 210h16M62 326h16M62 443h16M62 560h16"/><path pathLength="1" class="g" d="M395 160L455 185V250"/></svg></div>
+        <div class="duo-h r"><img src="team-ki-2.jpg" alt=""><svg viewBox="0 0 490 670" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path pathLength="1" d="M110 140H330L390 200V570H110Z"/><path pathLength="1" d="M330 140V200H390"/><path pathLength="1" d="M150 190H290"/><path pathLength="1" d="M150 255H350M150 290H350M150 325H310"/><path pathLength="1" d="M150 455H350M150 490H280"/><path pathLength="1" d="M300 530c15-30 25 15 40-8"/><path pathLength="1" class="g" d="M150 372H350M150 402H320"/></svg></div>
+        <i class="duo-naht" aria-hidden="true"></i><i class="duo-plus" aria-hidden="true" style="font-style:normal">+</i>
+      </div>
+      <p class="duo-satz">Am Bau brauchen Sie beides.</p>
       <figcaption>
         <span><b>Steffen Böttcher</b>Fachanwalt für Bau- und Architektenrecht</span>
         <span><b>Joachim Borck</b>Fachanwalt für Versicherungsrecht</span>
-        <small>Gemeinsames Bild mit KI erstellt. Einzelporträts: echte Fotos, weiter unten.</small>
       </figcaption>
     </figure>
 </section>
@@ -1110,7 +1148,7 @@ footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
 </main>
 
 <footer>
-  <span>BORCK BÖTTCHER LEGAL GbR</span>
+  <span>BORCK BÖTTCHER LEGAL GbR · Bildnachweis: Gemeinsames Bild der Anwälte mit KI erstellt</span>
   <nav aria-label="Rechtliches">
     <a href="#kontakt">Impressum <span class="pm" title="Eigenes Impressum noch offen">OFFEN</span></a>
     <a href="#kontakt">Datenschutz <span class="pm" title="Datenschutzhinweis noch offen">OFFEN</span></a>
@@ -1422,7 +1460,7 @@ catch(e){$('#d3-ersatz').hidden=false;console.error(e)}
     var ih=innerHeight,l=[];
     var kopf=document.querySelector('.kopf');
     l.push({y:0,t:lesezeit(kopf)});
-    if(schmal()){var an=document.getElementById('anwaelte');if(an)l.push({y:absY(an)-80,t:5000})}
+    if(schmal()){var an=document.getElementById('anwaelte');if(an)l.push({y:absY(an)-80,t:9000})}
     ['ablauf','fall'].forEach(function(id){var e=document.getElementById(id);if(e)l.push({y:absY(e)-Math.max(40,(ih-e.offsetHeight)/2),t:lesezeit(e)})});
     var t=document.getElementById('bau');if(t)l.push({y:absY(t)-ih*.12,t:lesezeit(t)});
     q('.d3-schritt').forEach(function(el){var hh=el.offsetHeight;l.push({y:absY(el)-(ih*.6-hh*(schmal()?.75:.85)),t:lesezeit(el.querySelector('.d3-karte')||el)})});
@@ -1468,7 +1506,7 @@ catch(e){$('#d3-ersatz').hidden=false;console.error(e)}
     schritt();
   }
   function fertig(){laeuft=false;ende=true;lauf++;stand.style.width='100%';pauseK.textContent='↺ Von vorn'}
-  function start(){schleier.hidden=true;leiste.hidden=false;laeuft=true;ende=false;pauseK.textContent='⏸ Anhalten';weiter()}
+  function start(){schleier.hidden=true;if(window.duoFilm)duoFilm();leiste.hidden=false;laeuft=true;ende=false;pauseK.textContent='⏸ Anhalten';weiter()}
   function halt(){if(!laeuft)return;laeuft=false;lauf++;pauseK.textContent='▶ Weiter'}
   pauseK.addEventListener('click',function(){
     if(ende){scrollTo({top:0,behavior:'instant'});start();return}
@@ -1482,6 +1520,20 @@ catch(e){$('#d3-ersatz').hidden=false;console.error(e)}
   ['wheel','touchmove'].forEach(function(ev){addEventListener(ev,halt,{passive:true})});
   addEventListener('keydown',function(e){if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].indexOf(e.key)>-1&&!leiste.contains(document.activeElement))halt()});
   if(/[?&]abspielen=1/.test(location.search)){schleier.hidden=false;document.getElementById('film-los').focus()}
+})();
+</script>
+
+<script>
+/* Zwei Hälften werden ein Bild: startet, sobald es zu sehen ist; der Film startet es neu */
+(function(){
+  var d=document.getElementById('anwaelte');if(!d||!('IntersectionObserver' in window))return;
+  function los(){d.classList.remove('los','wartet');void d.offsetWidth;d.classList.add('los')}
+  d.classList.add('wartet');window.duoNeu=los;
+  var b=new IntersectionObserver(function(e){var s=document.getElementById('film-schleier');
+    if(e[0].isIntersecting&&!(s&&!s.hidden)){los();b.disconnect()}},{threshold:.45});
+  b.observe(d);
+  var s=document.getElementById('film-selbst');if(s)s.addEventListener('click',function(){b.disconnect();b.observe(d)});
+  window.duoFilm=function(){d.classList.remove('los');d.classList.add('wartet');b.disconnect();setTimeout(function(){b.observe(d)},300)};
 })();
 </script>
 </body>
