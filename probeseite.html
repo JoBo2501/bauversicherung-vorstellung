@@ -332,6 +332,11 @@ h1,h2,h3{font-family:var(--f-plan);font-weight:350;letter-spacing:-.01em;line-he
 .team{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,4rem)}
 /* Porträts direkt unter dem Einstieg */
 .kopf .paar{position:relative}
+.team-bild{position:relative;margin:0}
+.team-bild img{display:block;width:100%;height:auto;border-bottom:6px solid var(--akzent)}
+.team-bild figcaption{display:grid;grid-template-columns:1fr 1fr;gap:.9rem 1.2rem;padding-top:.9rem;font:400 clamp(.8rem,.4vw + .7rem,.98rem)/1.4 var(--f-plan);color:var(--text-leise)}
+.team-bild b{display:block;font-size:1.2em;font-weight:600;color:var(--tinte);margin-bottom:.2rem}
+.team-bild small{grid-column:1/-1;font-size:.8rem}
 .kopf .dach{font:600 clamp(.92rem,.4vw + .8rem,1.1rem)/1.35 var(--f-plan);color:var(--tinte);margin:0 0 1rem;padding-left:.8rem;border-left:5px solid var(--akzent)}
 .kopf .fuerwen{font:400 .98rem/1.5 var(--f-plan);color:var(--text-leise);margin:1.3rem 0 0;max-width:34rem}
 .kopf .fuerwen+.fuerwen{margin-top:.5rem}
@@ -486,10 +491,14 @@ footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
     <p class="fuerwen"><b>Für</b> Bauunternehmen und Handwerk, Bauherren und Bauträger, Architekten und Ingenieure, Versicherer und Makler.</p>
     <p class="fuerwen"><b>Sie sind Versicherer?</b> Wir prüfen Deckung, Ausschlüsse und Regress.</p>
   </div>
-    <div class="paar" id="anwaelte">
-      <figure><img src="portraet-boettcher.jpg" width="900" height="990" alt="Porträt von Rechtsanwalt Steffen Böttcher"><figcaption><b>Steffen Böttcher</b>Fachanwalt für Bau- und Architektenrecht</figcaption></figure>
-      <figure><img src="portraet-borck.jpg" width="900" height="990" alt="Porträt von Rechtsanwalt Joachim Borck"><figcaption><b>Joachim Borck</b>Fachanwalt für Versicherungsrecht</figcaption></figure>
-    </div>
+    <figure class="team-bild" id="anwaelte">
+      <img src="team-ki.jpg" width="1400" height="939" alt="Steffen Böttcher und Joachim Borck nebeneinander, mit KI erstelltes Bild">
+      <figcaption>
+        <span><b>Steffen Böttcher</b>Fachanwalt für Bau- und Architektenrecht</span>
+        <span><b>Joachim Borck</b>Fachanwalt für Versicherungsrecht</span>
+        <small>Gemeinsames Bild mit KI erstellt. Einzelporträts: echte Fotos, weiter unten.</small>
+      </figcaption>
+    </figure>
 </section>
 
 <!-- ===== Ablauf in drei Punkten ===== -->
