@@ -487,6 +487,38 @@ footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
 .film-leiste .film-zu{background:none;color:#ECECEA;padding:0 .7rem;font-weight:400}
 .film-balken{flex:1;height:6px;background:#3A3C3F;border-radius:3px;overflow:hidden}
 .film-balken i{display:block;height:100%;width:0;background:#FFC800;transition:width .4s}
+/* ===== Schnelltest und Checkliste ===== */
+.test{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.5rem,4vw,4rem);align-items:start}
+.test fieldset{border:0;margin:0 0 1.5rem;padding:0;min-width:0}
+.test legend{font:600 1.1rem/1.3 var(--f-plan);color:var(--tinte);padding:0;margin-bottom:.6rem}
+.test .wahl{display:flex;flex-wrap:wrap;gap:.5rem}
+.test .wahl label{position:relative;cursor:pointer}
+.test .wahl input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
+.test .wahl span{display:flex;align-items:center;min-height:44px;padding:.5em .9em;border:1.5px solid var(--tinte-weich);border-radius:3px;font:500 .95rem/1.25 var(--f-plan);color:var(--tinte)}
+.test .wahl input:hover+span{border-color:var(--tinte)}
+.test .wahl input:checked+span{background:#FFC800;border-color:#FFC800;color:#161718}
+.test .wahl input:focus-visible+span{outline:3px solid var(--orange);outline-offset:3px}
+.test .preisblatt{transform:none;position:sticky;top:5rem}
+.test .preisblatt h4{font:600 .95rem/1.3 var(--f-plan);margin:1.1rem 0 .3rem;color:#161718}
+.test .preisblatt p,.test .preisblatt ul{margin:0 0 .6rem}
+.test .preisblatt ul{padding-left:1.1rem}
+.test .preisblatt .klein{font:400 .82rem/1.45 var(--f-plan);color:#55585C;margin-top:1rem}
+.schritte-liste{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.2rem,3vw,3rem);margin-bottom:1.8rem}
+.schritte-liste h3{font-size:1.25rem;font-weight:600;border-top:5px solid var(--akzent);padding-top:.9rem;margin-bottom:.3rem}
+button.knopf{cursor:pointer}
+.nur-druck{display:none}
+@media (max-width:860px){.test,.schritte-liste{grid-template-columns:1fr}.test .preisblatt{position:static}}
+@media print{
+  html.druckt body>*:not(main),html.druckt main>*:not(#checkliste),html.druckt #checkliste .knopf,html.druckt .pm{display:none!important}
+  html.druckt,html.druckt body{background:#fff!important;color-scheme:light!important;transition:none!important;color:#000!important;font-size:10.5pt}
+  html.druckt #checkliste{padding:0}
+  html.druckt #checkliste *{color:#000!important}
+  html.druckt .schritte-liste{display:block}
+  html.druckt .schritte-liste h3{border-top:2px solid #000;margin-top:.8rem}
+  html.druckt .checkliste li{padding-top:.35rem;padding-bottom:.35rem;break-inside:avoid}
+  html.druckt .checkliste li::before{top:.5rem;border-color:#000}
+  html.druckt .nur-druck{display:block}
+}
 </style>
 </head>
 <body>
@@ -562,6 +594,7 @@ footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
       <h3>Für Unternehmen kostet die Prüfung</h3>
       <div class="preis">[1.500 €] <span class="pm" title="Festpreis noch offen, Betrag nur Beispiel">OFFEN</span><small>zuzüglich Umsatzsteuer</small></div>
       <p>Verbrauchern machen wir vorab ein eigenes Angebot.</p>
+      <p>Noch unsicher? Der <a href="#schnelltest">Schnelltest</a> gibt Ihnen eine erste Orientierung.</p>
       <a class="knopf" href="#kontakt">Ablehnung prüfen lassen</a>
     </div>
   </div>
@@ -975,6 +1008,25 @@ footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
   </div>
 </div>
 
+<!-- ===== Schnelltest ===== -->
+<section class="abschnitt" id="schnelltest">
+  <h2>Könnte Ihr Schaden versichert sein?</h2>
+  <p class="einl">Vier Fragen geben Ihnen eine erste Orientierung. Ihre Antworten bleiben in Ihrem Browser und werden nicht übertragen.</p>
+  <div class="test">
+    <form id="test-form">
+      <fieldset><legend>1. Wer sind Sie?</legend><div class="wahl"><label><input type="radio" name="rolle" value="firma"><span>Bauunternehmen oder Handwerk</span></label><label><input type="radio" name="rolle" value="bauherr"><span>Bauherr oder Bauträger</span></label><label><input type="radio" name="rolle" value="planer"><span>Architekt oder Ingenieur</span></label></div></fieldset>
+      <fieldset><legend>2. Was ist beschädigt oder mangelhaft?</legend><div class="wahl"><label><input type="radio" name="was" value="mangel"><span>Nur die fehlerhafte Leistung selbst</span></label><label><input type="radio" name="was" value="bau"><span>Auch andere Teile des Bauwerks</span></label><label><input type="radio" name="was" value="fremd"><span>Eigentum anderer, etwa des Nachbarn</span></label><label><input type="radio" name="was" value="unklar"><span>Das ist noch unklar</span></label></div></fieldset>
+      <fieldset><legend>3. Wann ist der Schaden eingetreten?</legend><div class="wahl"><label><input type="radio" name="wann" value="vor"><span>Vor der Abnahme</span></label><label><input type="radio" name="wann" value="nach"><span>Nach der Abnahme</span></label></div></fieldset>
+      <fieldset><legend>4. Weiß der Versicherer schon davon?</legend><div class="wahl"><label><input type="radio" name="stand" value="nein"><span>Noch nicht gemeldet</span></label><label><input type="radio" name="stand" value="offen"><span>Gemeldet, noch keine Entscheidung</span></label><label><input type="radio" name="stand" value="abgelehnt"><span>Er hat abgelehnt</span></label></div></fieldset>
+    </form>
+    <div class="preisblatt" id="test-ergebnis" aria-live="polite">
+      <h3>Erste Einordnung</h3>
+      <p>Beantworten Sie die vier Fragen. Hier steht dann, welche Versicherungen in Betracht kommen und was Sie als Nächstes tun sollten.</p>
+    </div>
+  </div>
+  <p class="hinweis-erfunden">Der Test ersetzt keine Prüfung. Ob ein Schaden versichert ist, entscheiden die Bedingungen Ihres Vertrags. <span class="pm" title="Herr Borck bestätigt: Aussagen im Schnelltest">BO</span> <span class="pm" title="Herr Böttcher prüft: Aussagen für Planer">BÖ</span></p>
+</section>
+
 <!-- ===== Weitere Akten ===== -->
 <section class="abschnitt" id="akten">
   <h2>Drei weitere Beispiele</h2>
@@ -1024,6 +1076,20 @@ footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
   </div>
 </section>
 
+<!-- ===== Checkliste ===== -->
+<section class="abschnitt" id="checkliste">
+  <h2>Checkliste nach einem Schaden</h2>
+  <p class="einl">Eine Seite für die Bauleitung, zum Ausdrucken und Aufhängen im Baucontainer. <span class="pm" title="Herr Borck bestätigt: Checkliste">BO</span></p>
+  <p class="nur-druck">Bauvorhaben: ______________________________ &nbsp; Schadentag: ______________ &nbsp; Schadennummer: ______________</p>
+  <div class="schritte-liste">
+    <div><h3>Sofort</h3><ul class="checkliste"><li>Gefahren beseitigen und den Schaden begrenzen: Wasser abstellen, abdecken, trocknen</li><li>Fotos und Videos machen, bevor aufgeräumt wird, jeweils von Weitem und aus der Nähe</li><li>Uhrzeit, Wetter und anwesende Personen im Bautagebuch festhalten</li></ul></div>
+    <div><h3>In den ersten Tagen</h3><ul class="checkliste"><li>Alle Policen heraussuchen: Bauleistung, Haftpflicht, Planer, Gebäude</li><li>Den Schaden allen Versicherern in Textform melden und den Eingang bestätigen lassen</li><li>Beteiligte Firmen und Planer auflisten und auffordern, ihre Versicherer zu informieren</li><li>Wetterdaten für den Ort und die Uhrzeit sichern</li></ul></div>
+    <div><h3>Vor der Reparatur</h3><ul class="checkliste"><li>Mit dem Versicherer klären, ob er den Schaden besichtigen will</li><li>Ausgebaute Teile beschriften und aufheben</li><li>Auf Rechnungen trennen lassen, was den Mangel und was den Folgeschaden betrifft</li><li>Ansprüche anderer nicht vorschnell anerkennen</li></ul></div>
+  </div>
+  <button type="button" class="knopf" id="druck">Checkliste drucken</button>
+  <p class="nur-druck">BORCK BÖTTCHER LEGAL · Bauversicherungsrecht · borckboettcher.de</p>
+</section>
+
 <!-- ===== FAQ ===== -->
 <section class="abschnitt" id="fragen">
   <h2>Häufige Fragen</h2>
@@ -1033,7 +1099,9 @@ footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
     <details><summary>Welche Versicherung ist wofür da?</summary><div><p>Die Bauleistungsversicherung zahlt bei unvorhergesehenen Schäden am entstehenden Bauwerk. Wann der Schutz endet, steht in den Bedingungen, im Hochbau oft schon mit der Bezugsfertigkeit oder kurz nach Beginn der Nutzung. Die Betriebshaftpflicht übernimmt Schäden, die ein Unternehmer anderen zufügt, und wehrt unberechtigte Ansprüche ab. Eine Baugewährleistungsversicherung kann die Beseitigung von Mängeln bezahlen, die erst nach der Abnahme entdeckt werden. <span class="pm" title="Herr Borck bestätigt: Fachliche Freigabe">BO</span></p></div></details>
     <details><summary>Die Versicherung hat abgelehnt. Ist das endgültig?</summary><div><p>Eine Ablehnung gibt die Rechtsauffassung des Versicherers wieder. Sie können ihr widersprechen und Ihren Anspruch vor Gericht durchsetzen. Wir prüfen zuerst, ob die Begründung den ganzen Schaden betrifft oder nur den Mangel.</p></div></details>
     <details><summary>Wir haben den Schaden zu spät gemeldet. Verlieren wir den Versicherungsschutz?</summary><div><p>Das hängt davon ab, wie es zu der Verspätung kam. Bei einfacher Fahrlässigkeit bleibt der Schutz bestehen. Bei grober Fahrlässigkeit darf der Versicherer kürzen, bei Vorsatz kann er die Zahlung ganz verweigern. Hat die Verspätung die Prüfung des Schadens nicht beeinträchtigt, muss er in der Regel trotzdem zahlen. Das gilt nicht bei Arglist. <span class="pm" title="Herr Borck bestätigt: verspätete Meldung">BO</span></p></div></details>
-    <details><summary>Was müssen wir nach einem Schaden sofort tun?</summary><div><p>Melden Sie den Schaden allen Versicherern, die in Betracht kommen. Fotografieren Sie die Schadenstelle und sichern Sie Bautagebuch und Wetterdaten. Begrenzen Sie den Schaden, etwa durch Abdecken und Trocknen. Bevor Sie beschädigte Teile ausbauen, sollte der Versicherer sie besichtigen können.</p></div></details>
+    <details><summary>Was müssen wir nach einem Schaden sofort tun?</summary><div><p>Melden Sie den Schaden allen Versicherern, die in Betracht kommen. Fotografieren Sie die Schadenstelle und sichern Sie Bautagebuch und Wetterdaten. Begrenzen Sie den Schaden, etwa durch Abdecken und Trocknen. Bevor Sie beschädigte Teile ausbauen, sollte der Versicherer sie besichtigen können. Alle Punkte stehen in der <a href="#checkliste">Checkliste zum Ausdrucken</a>.</p></div></details>
+    <details><summary>Wer bezahlt das Öffnen der Wand?</summary><div><p>Um einen Fehler zu beheben, muss oft erst eine Wand oder ein Boden geöffnet und danach wiederhergestellt werden. Das schuldet der Unternehmer, der den Fehler gemacht hat. Ob seine Haftpflichtversicherung die Kosten übernimmt, steht in den Bedingungen. Hat der Mangel schon einen Folgeschaden verursacht, etwa eine durchnässte Wand, sind diese Kosten häufig mitversichert. Wird nur geöffnet, um den Mangel selbst zu beheben, ist dafür meist ein eigener Baustein nötig. Er heißt oft „Nachbesserungsbegleitschäden“. <span class="pm" title="Herr Borck bestätigt: Kosten für Öffnen und Wiederherstellen, BGH IV ZR 92/09 im Volltext prüfen">BO</span></p></div></details>
+    <details><summary>Die Baufirma ist insolvent. Bekommen wir trotzdem Geld?</summary><div><p>Das ist möglich, wenn die Firma eine Haftpflichtversicherung hatte. Ist Ihr Schaden dort versichert, steht Ihnen die Versicherungsleistung zu, ohne dass Sie sie mit den anderen Gläubigern teilen müssen (§ 110 VVG). Dafür muss Ihr Anspruch feststehen, zum Beispiel durch ein Urteil. Die Kosten für den Mangel selbst deckt die Haftpflicht in der Regel nicht. Dafür prüfen wir, ob es eine Bürgschaft gibt und ob Sie in der Bauleistungsversicherung mitversichert sind. <span class="pm" title="Herr Borck bestätigt: Insolvenz, § 110 VVG">BO</span></p></div></details>
     <details><summary>Welche Fristen gelten?</summary><div><p>Ansprüche gegen den Versicherer verjähren in der Regel nach drei Jahren, gerechnet ab dem Ende des Jahres, in dem der Anspruch entstanden ist und Sie davon wussten. Haben Sie den Schaden gemeldet, läuft die Frist nicht weiter, bis Ihnen die Entscheidung des Versicherers in Textform zugeht. Für Mängel an Bauwerken gelten nach dem BGB fünf Jahre ab der Abnahme, nach der VOB/B vier Jahre, wenn nichts anderes vereinbart ist. <span class="pm" title="Herr Borck bestätigt: Fristen">BO</span></p></div></details>
     <details><summary>Was kostet die Prüfung?</summary><div><p>Unternehmen zahlen einen Festpreis von [1.500 €] <span class="pm" title="Festpreis noch offen, Betrag nur Beispiel">OFFEN</span> zuzüglich Umsatzsteuer. Beauftragen Sie uns danach mit der Vertretung, rechnen wir nach dem Rechtsanwaltsvergütungsgesetz oder nach einer schriftlichen Vereinbarung ab. Die Kosten besprechen wir vorher mit Ihnen.</p></div></details>
     <details><summary>Sie vertreten auch Versicherer. Auf wessen Seite stehen Sie?</summary><div><p>Auf der Seite des Mandanten, der uns beauftragt. Vor jedem Mandat prüfen wir, ob ein Interessenkonflikt besteht. Wenn ja, lehnen wir den Auftrag ab. Aus der Arbeit für Versicherer wissen wir, wie Ablehnungen entstehen und welche Belege ein Sachbearbeiter braucht, um seine Entscheidung zu ändern.</p></div></details>
@@ -1407,7 +1475,7 @@ catch(e){$('#d3-ersatz').hidden=false;console.error(e)}
       var y0=absY(k)-oben,teile=Math.max(1,Math.ceil(k.offsetHeight/platz));
       for(var n=0;n<teile;n++)l.push({y:y0+n*platz*.92,t:Math.min(12000,Math.max(3500,woerter(k)/3.2*1000/teile))});
     });
-    ['akten','kontakt'].forEach(function(id){var e=document.getElementById(id);if(e)l.push({y:absY(e)-ih*.08,t:id==='kontakt'?0:lesezeit(e)})});
+    ['schnelltest','akten','kontakt'].forEach(function(id){var e=document.getElementById(id);if(e)l.push({y:absY(e)-ih*.08,t:id==='kontakt'?0:lesezeit(e)})});
     var max=document.documentElement.scrollHeight-ih;
     l.forEach(function(s){s.y=Math.max(0,Math.min(max,Math.round(s.y)))});
     return l;
@@ -1466,6 +1534,55 @@ catch(e){$('#d3-ersatz').hidden=false;console.error(e)}
   b.observe(d);
   var s=document.getElementById('film-selbst');if(s)s.addEventListener('click',function(){b.disconnect();b.observe(d)});
   window.duoFilm=function(){d.classList.remove('los');d.classList.add('wartet');b.disconnect();setTimeout(function(){b.observe(d)},300)};
+})();
+</script>
+<script>
+/* Schnelltest und Druck der Checkliste */
+(function(){
+  var f=document.getElementById('test-form'),z=document.getElementById('test-ergebnis');
+  function wert(n){var e=f.querySelector('input[name="'+n+'"]:checked');return e&&e.value}
+  function ergebnis(r,w,a,s){
+    var t,v=[];
+    if(w==='mangel'){
+      if(r==='planer'){
+        t='Beruht der Mangel am Bauwerk auf einem Planungs- oder Überwachungsfehler, kann er ein Fall für Ihre Berufshaftpflicht sein. Nicht versichert ist in der Regel, dass Sie Ihre eigene Planung nachbessern.';
+        v=['Ihre Berufshaftpflicht'];
+      }else{
+        t='Die fehlerhafte Leistung selbst ist in der Regel nicht versichert. Prüfen Sie trotzdem, ob wirklich nichts anderes beschädigt wurde, etwa durch Wasser hinter Verkleidungen.';
+        if(a==='nach')v.push(r==='firma'?'Ihre Baugewährleistungsversicherung, falls Sie eine haben':'Baugewährleistungsversicherung der Baufirma, falls sie eine hat');
+        v.push('Berufshaftpflicht des Planers, wenn ein Planungs- oder Überwachungsfehler mitgewirkt hat');
+      }
+    }else if(w==='bau'){
+      t='Schäden an anderen Teilen des Bauwerks können versichert sein, auch wenn ein Mangel die Ursache war. Entscheidend sind die Ausschlüsse in den Bedingungen.';
+      if(a==='vor')v.push('Bauleistungsversicherung für das Bauvorhaben');
+      else{v.push('Gebäudeversicherung, zum Beispiel bei Leitungswasser');v.push('Bauleistungsversicherung, wenn der Schutz noch nicht beendet war')}
+      v.push(r==='firma'?'Ihre Betriebshaftpflicht, wenn Ihr Fehler fremde Arbeiten beschädigt hat':'Betriebshaftpflicht der Firma, die den Schaden verursacht hat');
+      v.push(r==='planer'?'Ihre Berufshaftpflicht':'Berufshaftpflicht des Planers, wenn ein Planungs- oder Überwachungsfehler mitgewirkt hat');
+    }else if(w==='fremd'){
+      t='Schäden an fremdem Eigentum sind ein typischer Fall für die Haftpflichtversicherung. Sie bezahlt berechtigte Ansprüche und wehrt unberechtigte ab.';
+      v=[r==='firma'?'Ihre Betriebshaftpflicht':'Betriebshaftpflicht der beteiligten Firmen',
+         r==='bauherr'?'Ihre Bauherren- oder Grundbesitzerhaftpflicht':'Bauherrenhaftpflicht',
+         r==='planer'?'Ihre Berufshaftpflicht':'Berufshaftpflicht des Planers'];
+    }else{
+      t='Klären Sie zuerst, was außer der fehlerhaften Leistung beschädigt ist. Davon hängt ab, welche Versicherung zahlen könnte. Oft braucht es dafür einen Sachverständigen.';
+      v=['Bauleistungsversicherung für das Bauvorhaben',r==='firma'?'Ihre Betriebshaftpflicht':'Betriebshaftpflicht der beteiligten Firmen',r==='planer'?'Ihre Berufshaftpflicht':'Berufshaftpflicht des Planers'];
+    }
+    var n={nein:'Melden Sie den Schaden sofort. In der Haftpflichtversicherung gilt nach dem Gesetz eine Frist von einer Woche. Auch wenn sie abgelaufen ist, sollten Sie noch melden. Gehört die Police einer anderen Firma, fordern Sie diese zur Meldung auf.',
+      offen:'Halten Sie fest, wann und wem Sie den Schaden gemeldet haben. Fragen Sie in Textform nach, bis wann entschieden wird. Beschädigte Teile heben Sie bis dahin auf.',
+      abgelehnt:'Lesen Sie nach, ob die Begründung den ganzen Schaden betrifft oder nur den Mangel. Schicken Sie uns das Schreiben, dann prüfen wir das.'}[s];
+    return '<h3>Erste Einordnung</h3><p>'+t+'</p><h4>Diese Versicherungen sollten Sie prüfen</h4><ul>'+v.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><h4>Ihr nächster Schritt</h4><p>'+n+'</p>'+
+      (s==='abgelehnt'?'<a class="knopf" href="#kontakt">Ablehnung prüfen lassen</a>':'<a class="knopf" href="#checkliste">Zur Checkliste</a>');
+  }
+  window.bvTest=ergebnis;
+  f.addEventListener('submit',function(e){e.preventDefault()});
+  f.addEventListener('change',function(){
+    var l=['rolle','was','wann','stand'].map(wert),offen=l.filter(function(x){return !x}).length;
+    z.innerHTML=offen?'<h3>Erste Einordnung</h3><p>'+(offen===1?'Noch eine Antwort fehlt.':'Noch '+offen+' Antworten fehlen.')+'</p>':ergebnis.apply(null,l);
+  });
+  f.reset();
+  var w=document.documentElement;
+  document.getElementById('druck').addEventListener('click',function(){w.classList.add('druckt');print()});
+  addEventListener('afterprint',function(){w.classList.remove('druckt')});
 })();
 </script>
 </body>
