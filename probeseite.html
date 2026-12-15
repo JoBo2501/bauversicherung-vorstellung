@@ -280,8 +280,8 @@ h1,h2,h3{font-family:var(--f-plan);font-weight:350;letter-spacing:-.01em;line-he
 
 /* ===== Weitere Akten ===== */
 .abschnitt{padding:clamp(3.5rem,8vw,7rem) clamp(1.2rem,5vw,5rem);position:relative}
-.abschnitt>h2{font-size:clamp(1.9rem,3vw + .6rem,3.2rem);max-width:40rem}
-.abschnitt>.einl{color:var(--text-leise);max-width:40rem;margin:1rem 0 2.2rem}
+.abschnitt>h2,.anwaelte h2{font-size:clamp(1.9rem,3vw + .6rem,3.2rem);max-width:40rem}
+.abschnitt>.einl,.anwaelte .einl{color:var(--text-leise);max-width:40rem;margin:1rem 0 2.2rem}
 .akten{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2vw,2rem);align-items:start}
 .akte-k{background:#CDBA92;color:#2C2418;border-radius:3px 8px 8px 3px;padding:1.3rem 1.3rem 1.2rem;box-shadow:0 24px 40px -28px rgba(0,0,0,.55);position:relative}
 .akte-k:nth-child(2){background:#B8C7B0}.akte-k:nth-child(3){background:#C9B7B0}
@@ -330,6 +330,23 @@ h1,h2,h3{font-family:var(--f-plan);font-weight:350;letter-spacing:-.01em;line-he
 .leistungen p{margin:0;color:var(--text-leise);font-size:.95em}
 
 .team{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,4rem)}
+/* Porträts direkt unter dem Einstieg */
+.anwaelte{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(1.5rem,4vw,4rem);align-items:center}
+.anwaelte p.einl{margin-bottom:0}
+.paar{display:grid;grid-template-columns:1fr 1fr;background:var(--akzent);gap:clamp(5px,.7vw,10px)}
+.paar figure{margin:0;background:var(--papier);display:flex;flex-direction:column}
+.paar img,.person img{display:block;width:100%;height:auto;aspect-ratio:10/11;object-fit:cover;background:#E4E6E8}
+.paar figcaption{padding:.9rem .8rem 0 0;font:400 clamp(.8rem,.4vw + .7rem,.98rem)/1.4 var(--f-plan);color:var(--text-leise)}
+.paar figure+figure figcaption{padding-left:.8rem;padding-right:0}
+.paar figcaption b{display:block;font-size:1.2em;font-weight:600;color:var(--tinte);margin-bottom:.2rem}
+@media (max-width:860px){.anwaelte{grid-template-columns:1fr}}
+.wer{display:inline-block;font:600 .76rem/1.3 var(--f-plan);color:#161718;background:#FFC800;padding:.2em .5em;margin-top:.35rem;border-radius:2px}
+.person{display:grid;grid-template-columns:clamp(120px,14vw,210px) 1fr;column-gap:1.4rem;align-content:start}
+.person>*{grid-column:2}
+.person img{grid-column:1;grid-row:1/span 6}
+#team h2{text-wrap:balance}
+@media (max-width:480px){.person{display:block}.person img{width:170px;margin-bottom:1rem}}
+.person .satz{font:italic 1.12rem/1.5 var(--f-text);color:var(--tinte);margin:0 0 1rem}
 .person h3{font-size:1.6rem;margin-bottom:.2rem}
 .person .titel{font:400 .95rem/1.4 var(--f-plan);color:var(--tinte-weich);margin-bottom:.8rem}
 .person ul{padding-left:1.1rem;margin:0}
@@ -420,7 +437,7 @@ footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
 
 <header class="leiste">
   <a class="marke" href="#oben">BORCK BÖTTCHER LEGAL<span>Bauversicherungsrecht</span></a>
-  <nav aria-label="Seitenbereiche">
+  <nav aria-label="Seitenbereiche"><a href="#anwaelte">Die Anwälte</a>
     <a href="#akte">Die Akte</a>
     <a href="#akten">Weitere Fälle</a>
     <a href="#fragen">Häufige Fragen</a>
@@ -467,6 +484,20 @@ footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
       <div><span>Policen</span><span>3</span></div>
     </div>
     <div class="stempel-klein">frei gebildeter Fall</div>
+  </div>
+</section>
+
+<!-- ===== Die Anwälte ===== -->
+<section class="abschnitt" id="anwaelte">
+  <div class="anwaelte">
+    <div>
+      <h2>Zwei Anwälte, ein Fall</h2>
+      <p class="einl">Der eine liest den Bauvertrag, der andere die Police. Dann setzen wir uns zusammen und sagen Ihnen offen, wo Sie stehen. Wenn es nötig ist, vertreten wir Sie auch vor Gericht.</p>
+    </div>
+    <div class="paar">
+      <figure><img src="portraet-boettcher.jpg" width="900" height="990" alt="Porträt von Rechtsanwalt Steffen Böttcher"><figcaption><b>Steffen Böttcher</b>Fachanwalt für Bau- und Architektenrecht</figcaption></figure>
+      <figure><img src="portraet-borck.jpg" width="900" height="990" alt="Porträt von Rechtsanwalt Joachim Borck"><figcaption><b>Joachim Borck</b>Fachanwalt für Versicherungsrecht</figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -589,12 +620,12 @@ footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
         <div class="kennung"><b>9</b> Was wir daraus machen</div>
         <p>Das ist unsere Arbeit, nicht Ihre. Sie müssen dafür nichts vorbereiten.</p>
         <ol class="pruefliste">
-          <li><b>Wir trennen das Schadenbild.</b> Die Abdichtung an der Ecke ist der Mangel; sie neu herzustellen, ist Sache des Dachdeckers. Estrich, Wände und Elektro waren mangelfrei und wurden durch ein Ereignis beschädigt – ein eigener Sachschaden. <span class="pm" title="Herr Borck belegt">BO</span></li>
-          <li><b>Wir lesen die Police, statt zu raten.</b> Welche Klausel zu Mängeln wurde vereinbart? Bei marktüblichen Stufen (DE3/LEG2 oder besser) sind Schäden an anderen, mangelfreien Teilleistungen gedeckt. <span class="pm" title="Herr Borck belegt">BO</span></li>
-          <li><b>Wir belegen das Ereignis.</b> Starkregen oder normale Witterung? Mit normaler Witterung musste man rechnen; sie ist regelmäßig ausgeschlossen. Deshalb zählen Wetterdaten und Bautagebuch. <span class="pm" title="Herr Borck belegt">BO</span></li>
-          <li><b>Wir spiegeln die Ablehnung zurück.</b> Einen Ausschluss muss der Versicherer darlegen und beweisen – für jede einzelne Position.</li>
-          <li><b>Wir ordnen die Haftung zu.</b> Dachdecker: Ausführung. Wer musste den Ablauf frei halten? War das Detail vollständig geplant? Das entscheidet über Regress und Anteile. <span class="pm" title="Herr Böttcher prüft">BÖ</span></li>
-          <li><b>Wir sichern Fristen und Obliegenheiten.</b> Meldung, Beweise, Verjährung.</li>
+          <li><b>Wir trennen das Schadenbild.</b> Die Abdichtung an der Ecke ist der Mangel; sie neu herzustellen, ist Sache des Dachdeckers. Estrich, Wände und Elektro waren mangelfrei und wurden durch ein Ereignis beschädigt – ein eigener Sachschaden. <span class="pm" title="Herr Borck belegt">BO</span><br><span class="wer">Beide zusammen</span></li>
+          <li><b>Wir lesen die Police, statt zu raten.</b> Welche Klausel zu Mängeln wurde vereinbart? Bei marktüblichen Stufen (DE3/LEG2 oder besser) sind Schäden an anderen, mangelfreien Teilleistungen gedeckt. <span class="pm" title="Herr Borck belegt">BO</span><br><span class="wer">Joachim Borck</span></li>
+          <li><b>Wir belegen das Ereignis.</b> Starkregen oder normale Witterung? Mit normaler Witterung musste man rechnen; sie ist regelmäßig ausgeschlossen. Deshalb zählen Wetterdaten und Bautagebuch. <span class="pm" title="Herr Borck belegt">BO</span><br><span class="wer">Joachim Borck</span></li>
+          <li><b>Wir spiegeln die Ablehnung zurück.</b> Einen Ausschluss muss der Versicherer darlegen und beweisen – für jede einzelne Position.<br><span class="wer">Joachim Borck</span></li>
+          <li><b>Wir ordnen die Haftung zu.</b> Dachdecker: Ausführung. Wer musste den Ablauf frei halten? War das Detail vollständig geplant? Das entscheidet über Regress und Anteile. <span class="pm" title="Herr Böttcher prüft">BÖ</span><br><span class="wer">Steffen Böttcher</span></li>
+          <li><b>Wir sichern Fristen und Obliegenheiten.</b> Meldung, Beweise, Verjährung.<br><span class="wer">Beide zusammen</span></li>
         </ol>
         <p>So wird aus einem Streit über „Mangel ja oder nein“ eine Liste von Positionen, und jede Position hat eine Adresse.</p>
         <p><b>Für Versicherer gilt derselbe Weg in die andere Richtung:</b> Was ist wirklich Mangel? Hält der Witterungsausschluss? Wo ist Regress möglich?</p>
@@ -956,8 +987,8 @@ footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
 
 <!-- ===== Leistungen ===== -->
 <section class="abschnitt">
-  <h2>Was wir außerdem übernehmen</h2>
-  <p class="einl"></p>
+  <h2>Beraten, verhandeln, vor Gericht vertreten</h2>
+  <p class="einl">Die Prüfung ist der Anfang. Auf Wunsch übernehmen wir danach den ganzen Fall, vom ersten Schreiben bis zum Prozess.</p>
   <div class="leistungen">
     <div><h3>Deckungsprozess</h3><p>Durchsetzung oder Abwehr von Ansprüchen aus Bauleistungs-, Haftpflicht- und Planerpolicen.</p></div>
     <div><h3>Bauprozess mit Blick auf die Police</h3><p>Werklohn, Mängel und Schadensersatz, ohne dass die Versicherung aus dem Blick gerät.</p></div>
@@ -973,8 +1004,10 @@ footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
   <p class="einl">Wir arbeiten seit mehr als zwei Jahrzehnten zusammen und beraten bundesweit. <a href="https://borckboettcher.de" rel="noopener">Mehr über die Kanzlei auf borckboettcher.de</a></p>
   <div class="team">
     <div class="person">
+      <img src="portraet-borck.jpg" width="900" height="990" loading="lazy" alt="Porträt von Rechtsanwalt Joachim Borck">
       <h3>Joachim Borck</h3>
       <div class="titel">Fachanwalt für Versicherungsrecht<br>Fachanwalt für Verkehrsrecht</div>
+      <p class="satz">„Bei einer Ablehnung schaue ich zuerst, worüber das Schreiben nichts sagt.“ <span class="pm" title="Vorschlag, von Herrn Borck noch nicht bestätigt">VORSCHLAG</span></p>
       <ul>
         <li>Rechtsanwalt seit 1997.</li>
         <li>Seit 2008 Vorsitzender des Fachanwaltsausschusses Versicherungsrecht der Rechtsanwaltskammer Sachsen.</li>
@@ -982,8 +1015,10 @@ footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
       </ul>
     </div>
     <div class="person">
+      <img src="portraet-boettcher.jpg" width="900" height="990" loading="lazy" alt="Porträt von Rechtsanwalt Steffen Böttcher">
       <h3>Steffen Böttcher <span class="pm" title="Von Herrn Böttcher selbst prüfen lassen">OFFEN</span></h3>
       <div class="titel">Fachanwalt für Bau- und Architektenrecht<br>Fachanwalt für Arbeitsrecht</div>
+      <p class="satz">Hier ist Platz für einen eigenen Satz. <span class="pm" title="Satz von Herrn Böttcher">OFFEN</span></p>
       <ul>
         <li>Rechtsanwalt seit 1999.</li>
         <li>Seit über 20 Jahren im Bau- und Architektenrecht tätig, vor allem für mittelständische Bauunternehmen, Bauträger und Architekturbüros.</li>
@@ -1348,24 +1383,27 @@ catch(e){$('#d3-ersatz').hidden=false;console.error(e)}
   function schmal(){return innerWidth<=860}
   function absY(el){return el.getBoundingClientRect().top+scrollY}
   function lesezeit(el){var w=(el?el.textContent:'').trim().split(/\s+/).length;return Math.min(12000,Math.max(4500,w/3.2*1000+1800))}
+  function woerter(el){return el.textContent.trim().split(/\s+/).length}
   function q(s){return [].slice.call(document.querySelectorAll(s))}
   function stopps(){
     var ih=innerHeight,l=[];
     var kopf=document.querySelector('.kopf');
     l.push({y:0,t:lesezeit(kopf)});
+    var an=document.getElementById('anwaelte');if(an)l.push({y:absY(an)-(schmal()?64:Math.max(64,(ih-an.offsetHeight)/2)),t:Math.max(8000,lesezeit(an))});
     var t=document.getElementById('bau');if(t)l.push({y:absY(t)-ih*.12,t:lesezeit(t)});
     q('.d3-schritt').forEach(function(el){var hh=el.offsetHeight;l.push({y:absY(el)-(ih*.6-hh*(schmal()?.75:.85)),t:lesezeit(el.querySelector('.d3-karte')||el)})});
     var a=document.getElementById('akte');if(a)l.push({y:absY(a)-ih*.12,t:lesezeit(a)});
     var bu=document.getElementById('buehne');
     q('.szene').forEach(function(el){
       var k=el.querySelector('.karte')||el,t=lesezeit(k);
-      if(!schmal()||!bu){l.push({y:absY(el)+el.offsetHeight/2-ih/2,t:t});return}
-      // Handy: Karte unter der klebenden Bühne zeigen, lange Karten in Etappen
-      var oben=(parseFloat(getComputedStyle(bu).top)||0)+bu.offsetHeight+8,platz=Math.max(160,ih-oben-90);
+      var handy=schmal()&&bu;
+      if(!handy&&k.offsetHeight<=ih-150){l.push({y:absY(el)+el.offsetHeight/2-ih/2,t:t});return}
+      // Handy: Karte unter der klebenden Bühne zeigen; lange Karten überall in Etappen
+      var oben=handy?(parseFloat(getComputedStyle(bu).top)||0)+bu.offsetHeight+8:76,platz=Math.max(160,ih-oben-90);
       var y0=absY(k)-oben,teile=Math.max(1,Math.ceil(k.offsetHeight/platz));
-      for(var n=0;n<teile;n++)l.push({y:y0+n*platz*.92,t:Math.max(3500,t/teile)});
+      for(var n=0;n<teile;n++)l.push({y:y0+n*platz*.92,t:Math.min(12000,Math.max(3500,woerter(k)/3.2*1000/teile))});
     });
-    ['akten','pruefung','kontakt'].forEach(function(id){var e=document.getElementById(id);if(e)l.push({y:absY(e)-ih*.08,t:id==='kontakt'?0:7000})});
+    ['akten','pruefung','team','kontakt'].forEach(function(id){if(id==='team'&&innerWidth<=760){q('.person').forEach(function(p){l.push({y:absY(p)-80,t:lesezeit(p)})});return}var e=document.getElementById(id);if(e)l.push({y:absY(e)-ih*.08,t:id==='kontakt'?0:7000})});
     var max=document.documentElement.scrollHeight-ih;
     l.forEach(function(s){s.y=Math.max(0,Math.min(max,Math.round(s.y)))});
     return l;
