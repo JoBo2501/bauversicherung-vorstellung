@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Bauversicherungsrecht – Probeseite</title>
-<meta name="claude:search" content="Probeseite einer Landingpage zum Bauversicherungsrecht. Ein erfundener Baufall wird beim Scrollen als Bauakte erzählt, mit gezeichneten Plänen, Bautagebüchern und Schreiben im Rohbau-Stil: Betongrau, Schwarz und Signalgelb. Dazu kurze Fallakten, Festpreisprüfung, Leistungen, Team, häufige Fragen und Kontakt. Entwurf zur internen Abstimmung.">
+<title>Bauversicherungsrecht: Ablehnung der Versicherung prüfen lassen</title>
+<meta name="description" content="Die Versicherung lehnt einen Bauschaden wegen eines Mangels ab. Zwei Fachanwälte prüfen Bauvertrag und Police und sagen Ihnen, welche Schäden trotzdem versichert sein können.">
+<meta name="claude:search" content="Probeseite einer Landingpage zum Bauversicherungsrecht. Ein erfundener Baufall wird beim Scrollen als Bauakte erzählt, mit gezeichneten Plänen, Bautagebüchern und Schreiben im Rohbau-Stil: Betongrau, Schwarz und Signalgelb. Dazu Deckungsprüfung zum Festpreis, die beiden Anwälte, drei weitere Beispiele, Leistungen, häufige Fragen und Kontakt. Entwurf zur internen Abstimmung.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -281,6 +282,13 @@ h1,h2,h3{font-family:var(--f-plan);font-weight:350;letter-spacing:-.01em;line-he
 /* ===== Weitere Akten ===== */
 .abschnitt{padding:clamp(3.5rem,8vw,7rem) clamp(1.2rem,5vw,5rem);position:relative}
 .abschnitt>h2{font-size:clamp(1.9rem,3vw + .6rem,3.2rem);max-width:40rem}
+.angebot p{margin:0 0 1.1rem}.angebot{margin-top:2.2rem}.angebot>div:first-child{max-width:42rem}
+.werte{margin:.4rem 0 0}.werte dt{font:500 .82rem/1.3 var(--f-plan);margin-top:.6rem}.werte dd{margin:.25rem 0 0;font:400 .85rem/1.35 var(--f-plan);padding:.45em .6em;border-radius:2px;background:#C9CED3;color:#26282B;transition:background .4s,color .4s}.werte dd.j{background:#2E7D5B;color:#fff}.werte dd.b{background:#F0DDA0;color:#26282B}
+.regler .fussnote{font:400 .78rem/1.4 var(--f-plan);margin:.8rem 0 0;color:#555}
+.leiste .knopf .kurz{display:none}@media (max-width:560px){.leiste .knopf .lang{display:none}.leiste .knopf .kurz{display:inline}}
+.leiste nav a{white-space:nowrap}@media (max-width:1250px){.leiste nav a[href='#akten'],.leiste nav a[href='#fragen']{display:none}}@media (max-width:1030px){.leiste nav a:not(.knopf){display:none}}@media (max-width:350px){.leiste .modus{display:none}}
+.person>p{margin-top:0}.stimme .wer,.stimme .wer *{color:#161718}.akte-k .pm{border-color:#A3160F;color:#A3160F}
+.akte-k>p{font-size:.98rem;line-height:1.55;margin:0 0 .9rem}
 .abschnitt>.einl{color:var(--text-leise);max-width:40rem;margin:1rem 0 2.2rem}
 .akten{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2vw,2rem);align-items:start}
 .akte-k{background:#CDBA92;color:#2C2418;border-radius:3px 8px 8px 3px;padding:1.3rem 1.3rem 1.2rem;box-shadow:0 24px 40px -28px rgba(0,0,0,.55);position:relative}
@@ -482,21 +490,22 @@ footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
 </style>
 </head>
 <body>
-<a class="skip" href="#akte">Zur Akte springen</a>
+<a class="skip" href="#oben">Zum Inhalt springen</a>
 <div class="probe"><b>Probeseite, nicht öffentlich.</b> Markierungen <span class="pm" style="border-color:currentColor;color:inherit">BÖ</span> <span class="pm" style="border-color:currentColor;color:inherit">BO</span> <span class="pm" style="border-color:currentColor;color:inherit">OFFEN</span> zeigen Stellen, die noch geprüft oder entschieden werden müssen.
 </div>
 
 <header class="leiste">
   <a class="marke" href="#oben">BORCK BÖTTCHER LEGAL<span>Bauversicherungsrecht</span></a>
-  <nav aria-label="Seitenbereiche"><a href="#team">Die Anwälte</a>
-    <a href="#akte">Die Akte</a>
-    <a href="#akten">Weitere Fälle</a>
+  <nav aria-label="Seitenbereiche"><a href="#pruefung">Das Angebot</a>
+    <a href="#team">Die Anwälte</a>
+    <a href="#bau">Beispielfall</a>
+    <a href="#akten">Weitere Beispiele</a>
     <a href="#fragen">Häufige Fragen</a>
     <button class="film-start" id="film-start" type="button" aria-label="Seite abspielen"><span class="lang">▶ Abspielen</span><span class="kurz" aria-hidden="true">▶</span></button>
     <button class="modus" id="modus" type="button" aria-label="Zwischen hellem und dunklem Modus wechseln">
       <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg>
     </button>
-    <a class="knopf" href="#pruefung">Prüfung anfragen</a>
+    <a class="knopf" href="#kontakt" aria-label="Ablehnung prüfen lassen"><span class="lang">Ablehnung prüfen lassen</span><span class="kurz" aria-hidden="true">Prüfen lassen</span></a>
   </nav>
 </header>
 
@@ -515,12 +524,13 @@ footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
   </svg>
   <div class="kopf-text">
     <p class="dach">Anwälte für Bau- und Versicherungsrecht, bundesweit</p>
-    <h1>Schaden am Bau – und die Versicherung zahlt nicht?</h1>
-    <p class="unter">Wir prüfen Bauvertrag und Police zusammen und sagen Ihnen innerhalb von zwei Werktagen, sobald die nötigen Unterlagen da sind, wo Sie stehen. Zum Festpreis für Unternehmen.</p>
+    <h1>Der Folgeschaden eines Baumangels kann versichert sein</h1>
+    <p class="unter">Ihr Versicherer will einen Bauschaden nicht bezahlen, weil ein Ausführungsmangel die Ursache war. Für die mangelhafte Stelle ist das meist richtig. Für den Estrich, die Wände und die Leitungen, die dadurch nass geworden sind, kann trotzdem Versicherungsschutz bestehen. Wir prüfen Ihren Bauvertrag und Ihre Police zusammen und sagen Ihnen, welche Schäden Sie noch geltend machen können.</p>
     <div class="knoepfe">
-      <a class="knopf" href="#pruefung">Prüfung anfragen</a>
-      <a class="knopf zweit" href="#fall">Einen Fall ansehen ↓</a>
+      <a class="knopf" href="#kontakt">Ablehnung prüfen lassen</a>
+      <a class="knopf zweit" href="#bau">Beispielfall ansehen ↓</a>
     </div>
+    <p class="fuerwen">Für den Anfang genügt ein Foto des Ablehnungsschreibens.</p>
     <p class="fuerwen"><b>Für</b> Bauunternehmen und Handwerk, Bauherren und Bauträger, Architekten und Ingenieure, Versicherer und Makler.</p>
     <p class="fuerwen"><b>Sie sind Versicherer?</b> Wir prüfen Deckung, Ausschlüsse und Regress.</p>
   </div>
@@ -539,44 +549,53 @@ footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
     </figure>
 </section>
 
-<!-- ===== Ablauf in drei Punkten ===== -->
-<section class="abschnitt" id="ablauf">
-  <h2>So läuft die Prüfung</h2>
-  <ol class="drei">
-    <li><h3>Sie schicken</h3><p>Das Ablehnungsschreiben. Für den Anfang genügt ein Foto davon.</p></li>
-    <li><h3>Wir prüfen</h3><p>Steffen Böttcher liest die Bauseite, Joachim Borck die Versicherungsseite. Dann setzen wir uns zusammen.</p></li>
-    <li><h3>Sie bekommen</h3><p>Eine Ampel für jeden Anspruch und jede Police, die laufenden Fristen und ein Gespräch über das Ergebnis.</p></li>
-  </ol>
-  <p class="danach">Wenn Sie möchten, übernehmen wir danach den Fall: Wir verhandeln für Sie und vertreten Sie vor Gericht.</p>
+<!-- ===== Das Angebot ===== -->
+<section class="abschnitt" id="pruefung">
+  <h2>Deckungsprüfung Bau zum Festpreis <span class="pm" title="Name des Angebots noch offen">OFFEN</span></h2>
+  <div class="pruefung angebot">
+    <div>
+      <p>Sie schicken uns das Ablehnungsschreiben, den Versicherungsschein mit den Bedingungen und die Schadenmeldung. Fehlt etwas, sagen wir Ihnen, was wir noch brauchen. Sobald die Unterlagen vollständig sind, erhalten Sie unser Ergebnis innerhalb von zwei Werktagen.</p>
+      <p>Das Ergebnis ist eine Liste aller Schadenpositionen. Zu jeder Position steht dort, ob sie zum Mangel gehört oder ein eigener Schaden ist, welche Versicherung in Betracht kommt und wie wir die Aussichten einschätzen. Sehen wir für eine Position keine Aussicht, schreiben wir das hinein. Sie erhalten außerdem eine Übersicht der laufenden Fristen und den Entwurf eines Schreibens an den Versicherer. Am Telefon gehen wir alles mit Ihnen durch.</p>
+      <p>Sie können uns auch beauftragen, wenn der Versicherer noch nicht geantwortet hat oder der Bauprozess schon läuft. In Bauprozessen streiten die Parteien oft nur über Mängel und Werklohn. Ob eine Police einen Teil des Schadens übernimmt, bleibt dann ungeprüft.</p>
+    </div>
+    <div class="preisblatt">
+      <h3>Für Unternehmen kostet die Prüfung</h3>
+      <div class="preis">[1.500 €] <span class="pm" title="Festpreis noch offen, Betrag nur Beispiel">OFFEN</span><small>zuzüglich Umsatzsteuer</small></div>
+      <p>Verbrauchern machen wir vorab ein eigenes Angebot.</p>
+      <a class="knopf" href="#kontakt">Ablehnung prüfen lassen</a>
+    </div>
+  </div>
 </section>
 
-<!-- ===== Übergang zum Fall ===== -->
-<section class="abschnitt fall-auftakt" id="fall">
-  <div>
-    <h2>Am Bau gibt es selten nur einen Schaden – und selten nur eine Versicherung.</h2>
-    <p class="einl">Wie wir arbeiten, zeigen wir an einem Beispiel: ein Bürohaus, ein undichtes Dach, fünf Beteiligte und drei Policen.</p>
+<!-- ===== Team ===== -->
+<section class="abschnitt" id="team">
+  <h2>Ein Baurechtler und ein Versicherungsrechtler prüfen Ihren Fall gemeinsam</h2>
+  <div class="einl">
+    <p>Steffen Böttcher klärt, was vertraglich geschuldet war, worin der Mangel liegt und wer dafür haftet. Joachim Borck prüft, welche Police den Schaden erfasst und ob die Ablehnung zu den Bedingungen passt. Beide Fragen gehören zusammen. Wer im Bauprozess den gesamten Schaden als Mangel bezeichnet, kann dem Versicherer damit das Argument für die Ablehnung liefern.</p>
+    <p>Die beiden arbeiten seit mehr als zwei Jahrzehnten zusammen und vertreten Mandanten in ganz Deutschland. <a href="https://borckboettcher.de" rel="noopener">Mehr über die Kanzlei auf borckboettcher.de</a></p>
   </div>
-  <div class="deckel" aria-hidden="true">
-    <div class="schild">
-      Bauvorhaben
-      <strong>Bürohaus Gartenstraße</strong>
-      Schaden 3. OG
+  <div class="team">
+    <div class="person">
+      <img src="portraet-boettcher.jpg" width="900" height="990" loading="lazy" alt="Porträt von Rechtsanwalt Steffen Böttcher">
+      <h3>Steffen Böttcher <span class="pm" title="Von Herrn Böttcher selbst prüfen lassen">OFFEN</span></h3>
+      <div class="titel">Fachanwalt für Bau- und Architektenrecht<br>Fachanwalt für Arbeitsrecht</div>
+      <p class="satz">Hier ist Platz für einen eigenen Satz. <span class="pm" title="Satz von Herrn Böttcher">OFFEN</span></p>
+      <p>Rechtsanwalt seit 1999. Er berät seit über 20 Jahren vor allem mittelständische Bauunternehmen, Bauträger und Architekturbüros.</p>
     </div>
-    <div class="zeilen">
-      <div><span>Gewerk</span><span>Dach / Ausbau</span></div>
-      <div><span>Schadentag</span><span>02./03.05.</span></div>
-      <div><span>Beteiligte</span><span>5</span></div>
-      <div><span>Policen</span><span>3</span></div>
+    <div class="person">
+      <img src="portraet-borck.jpg" width="900" height="990" loading="lazy" alt="Porträt von Rechtsanwalt Joachim Borck">
+      <h3>Joachim Borck</h3>
+      <div class="titel">Fachanwalt für Versicherungsrecht<br>Fachanwalt für Verkehrsrecht</div>
+      <p class="satz">„Bei einer Ablehnung schaue ich zuerst, worüber das Schreiben nichts sagt.“ <span class="pm" title="Vorschlag, von Herrn Borck noch nicht bestätigt">VORSCHLAG</span></p>
+      <p>Rechtsanwalt seit 1997. Seit 2008 leitet er den Fachanwaltsausschuss Versicherungsrecht der Rechtsanwaltskammer Sachsen. Er vertritt Versicherungsnehmer und Versicherer in Deckungs- und Haftungsfragen.</p>
     </div>
-    <div class="stempel-klein">frei gebildeter Fall</div>
   </div>
 </section>
 
 <!-- ===== 3D-Einleitung ===== -->
 <div class="d3-titel" id="bau">
-  <h2>Vom Rohbau bis zur undichten Ecke</h2>
-  <p>Scrollen Sie langsam. Das Geschoss entsteht Schicht für Schicht, so wie wir einen Bauschaden lesen: von der Schalung bis zu der einen Stelle, an der das Wasser hereinkam.</p>
-  <p class="hinweis-erfunden">Frei gebildeter Fall „Bürohaus Gartenstraße“, 3. OG und Dach. Vereinfachtes Modell.</p>
+  <h2>Wie das Wasser ins dritte Obergeschoss kam</h2>
+  <p>Die Zeichnung zeigt, wie das Geschoss gebaut wurde und an welcher Stelle später Wasser eindrang. Der Fall ist erfunden, das Modell vereinfacht.</p>
 </div>
 <section class="d3-bau" aria-label="3D-Zeichnung vom Rohbau bis zum Schaden">
   <div class="d3-buehne" id="d3-buehne">
@@ -586,22 +605,22 @@ footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
     <p class="d3-ersatz" id="d3-ersatz" hidden>Die 3D-Zeichnung konnte in diesem Browser nicht geladen werden.</p>
   </div>
   <div class="d3-schritte">
-    <div class="d3-schritt"><div class="d3-karte"><div class="d3-nr">Schritt 1 von 7</div><h3>Die Schalung steht.</h3><p>Schalungstafeln für die Wände im 3. OG. Was hier schief steht, steht später schief im Beton.</p></div></div>
-    <div class="d3-schritt"><div class="d3-karte"><div class="d3-nr">Schritt 2 von 7</div><h3>Der Beton läuft ein.</h3><p>25 cm Stahlbeton. Nach dem Ausschalen sieht man nur noch die Wand, nicht mehr, wie sie entstanden ist.</p></div></div>
-    <div class="d3-schritt"><div class="d3-karte"><div class="d3-nr">Schritt 3 von 7</div><h3>Stützen und Deckenschalung.</h3><p>Bis die Dachdecke selbst trägt, tragen Stützen und Schalungstische sie.</p></div></div>
-    <div class="d3-schritt"><div class="d3-karte"><div class="d3-nr">Schritt 4 von 7</div><h3>Die Dachdecke.</h3><p>Betoniert, ausgeschalt, das Geschoss steht. Der Schaden entsteht eine Schicht höher.</p></div></div>
-    <div class="d3-schritt"><div class="d3-karte"><div class="d3-nr">Schritt 5 von 7</div><h3>Das Flachdach.</h3><p>Attika, Dämmung, Abdichtung. An der Attika wird die Abdichtung 15 cm hochgeführt. <span class="pm" title="Herr Böttcher prüft: Anschlusshöhe">BÖ</span></p></div></div>
-    <div class="d3-schritt"><div class="d3-karte"><div class="d3-nr">Schritt 6 von 7</div><h3>Die eine Ecke.</h3><p>Hier sind es 6 cm, und am Notüberlauf fehlt das Formteil. <span class="pm" title="Herr Böttcher prüft: Schadenbild">BÖ</span> Eine Nacht Starkregen genügt.</p></div></div>
-    <div class="d3-schritt"><div class="d3-karte"><div class="d3-nr">Schritt 7 von 7</div><h3>Zwei Farben.</h3><p><span class="d3-rot">Rot</span> ist der Mangel: die Ecke. <span class="d3-o">Orange</span> ist der Schaden an Leistungen, die mangelfrei waren: Estrich, Wände, Leitungen. Wie es weitergeht, zeigt die Akte.</p></div></div>
+    <div class="d3-schritt"><div class="d3-karte"><div class="d3-nr">Schritt 1 von 7</div><h3>Schalung</h3><p>Im dritten Obergeschoss stehen die Schalungstafeln für die Wände.</p></div></div>
+    <div class="d3-schritt"><div class="d3-karte"><div class="d3-nr">Schritt 2 von 7</div><h3>Wände</h3><p>Der Beton wird eingefüllt. Die Wände sind 25 cm dick.</p></div></div>
+    <div class="d3-schritt"><div class="d3-karte"><div class="d3-nr">Schritt 3 von 7</div><h3>Stützen</h3><p>Stützen und Schalungstische tragen die Dachdecke, bis der Beton fest genug ist.</p></div></div>
+    <div class="d3-schritt"><div class="d3-karte"><div class="d3-nr">Schritt 4 von 7</div><h3>Dachdecke</h3><p>Die Decke ist ausgeschalt, der Rohbau des Geschosses ist fertig.</p></div></div>
+    <div class="d3-schritt"><div class="d3-karte"><div class="d3-nr">Schritt 5 von 7</div><h3>Flachdach</h3><p>Auf die Decke kommen Dämmung und Abdichtung. Am Dachrand, der Attika, soll die Abdichtung 15 cm hoch reichen. <span class="pm" title="Herr Böttcher prüft: Anschlusshöhe">BÖ</span></p></div></div>
+    <div class="d3-schritt"><div class="d3-karte"><div class="d3-nr">Schritt 6 von 7</div><h3>Innenecke</h3><p>Hier reicht sie nur 6 cm hoch. Außerdem fehlt das Formteil für den Notüberlauf, über den das Wasser abfließt, wenn der Dachablauf verstopft ist. <span class="pm" title="Herr Böttcher prüft: Schadenbild, Notüberlauf">BÖ</span></p></div></div>
+    <div class="d3-schritt"><div class="d3-karte"><div class="d3-nr">Schritt 7 von 7</div><h3>Mangel und Folgeschaden</h3><p><span class="d3-rot">Rot</span> ist der Mangel, also die Abdichtung in der Ecke. <span class="d3-o">Orange</span> sind die mangelfreien Arbeiten, die das Wasser beschädigt hat: Estrich, Trockenbauwände und Elektroleitungen.</p></div></div>
   </div>
 </section>
 
 <!-- ===== Die Akte ===== -->
 <div class="akte-titel" id="akte">
-  <h2>Die Akte „Bürohaus Gartenstraße“</h2>
-  <p>Ein Flachdach, eine Ecke, eine Nacht Starkregen. Scrollen Sie durch die Unterlagen – so, wie sie bei uns ankommen.</p>
-  <p class="hinweis-erfunden">Frei gebildeter Fall. Namen, Orte, Daten und Zahlen sind erfunden.</p>
-  <p class="abkuerzung"><a href="#pruefung">Fall überspringen, direkt zur Prüfung</a></p>
+  <h2>Bürohaus Gartenstraße</h2>
+  <p>An den Unterlagen sehen Sie, wie aus einem Ausführungsfehler ein Versicherungsfall wird.</p>
+  <p class="hinweis-erfunden">Namen, Orte, Daten und Zahlen sind erfunden.</p>
+  <p class="abkuerzung"><a href="#akten">Beispielfall überspringen</a></p>
 </div>
 
 <div class="akte">
@@ -609,36 +628,31 @@ footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
     <section class="szene" data-s="1">
       <div class="karte">
         <div class="kennung"><b>1</b> Die Planung</div>
-        <p>Vier Geschosse, Flachdach, Attika rundum. Im Detailplan ist alles da: Die Abdichtung wird 15 Zentimeter hochgezogen, der Dachablauf und der Notüberlauf sind eingezeichnet. <span class="pm" title="Herr Böttcher prüft: Anschlusshöhe, Notüberlauf">BÖ</span></p>
-        <p>Auf dem Papier ist das Dach dicht.</p>
+        <p>Das Bürohaus hat vier Geschosse und ein Flachdach. Nach dem Detailplan wird die Abdichtung an der Attika 15 cm hoch geführt. Dachablauf und Notüberlauf sind eingezeichnet. Für die Innenecke gibt es keine eigene Zeichnung. <span class="pm" title="Herr Böttcher prüft: Anschlusshöhe, Notüberlauf, Innenecke">BÖ</span></p>
       </div>
     </section>
     <section class="szene" data-s="2">
       <div class="karte">
         <div class="kennung"><b>2</b> Die Ausführung</div>
-        <p>Der Dachdecker arbeitet zügig. An der Innenecke D/2 endet die Abdichtung niedriger als geplant – vielleicht 6 statt 15 Zentimeter. Auf dem Foto ist das zu sehen, wenn man weiß, wonach man sucht.</p>
-        <p>Das Formteil für den Notüberlauf fehlt noch. Es wird nachbestellt. <span class="pm" title="Herr Böttcher prüft: 6 cm, Formteil">BÖ</span></p>
+        <p>Der Dachdecker führt die Abdichtung in der Innenecke D/2 nur rund 6 cm hoch. Ein Foto vom selben Tag zeigt das. Am nächsten Tag notiert er im Bautagebuch, dass das Formteil für den Notüberlauf fehlt und nachbestellt ist. <span class="pm" title="Herr Böttcher prüft: 6 cm, Formteil">BÖ</span></p>
       </div>
     </section>
     <section class="szene" data-s="3">
       <div class="karte">
         <div class="kennung"><b>3</b> Der Weiterbau</div>
-        <p>Innen geht es voran. Drei andere Firmen bauen ihre Leistungen ein, alle ordentlich und abgenommen von der Bauleitung.</p>
-        <p>Der Notüberlauf steht im Tagebuch noch als „offen“.</p>
+        <p>Unter dem Dach arbeiten inzwischen drei andere Firmen. Sie bauen den Estrich ein, stellen Trockenbauwände und verlegen Elektroleitungen. Ihre Arbeiten sind mangelfrei, aber noch nicht abgenommen. Der Generalunternehmer schreibt am 29. April in sein Bautagebuch: „Notüberlauf offen“.</p>
       </div>
     </section>
     <section class="szene" data-s="4">
       <div class="karte">
         <div class="kennung"><b>4</b> Die Nacht</div>
-        <p>Freitagnacht, Starkregen. Der Ablauf ist mit Bauschutt verlegt, den Notüberlauf gibt es noch nicht.</p>
-        <p>Das Wasser steht auf dem Dach – und findet die eine Stelle, an der die Abdichtung zu niedrig endet.</p>
+        <p>In der Nacht vom 2. auf den 3. Mai fallen in drei Stunden 38 Liter Regen pro Quadratmeter, davon 19 Liter in einer halben Stunde. Bauschutt verstopft den Dachablauf. Das Wasser staut sich auf dem Dach und läuft über die zu niedrige Abdichtung ins Gebäude.</p>
       </div>
     </section>
     <section class="szene" data-s="5">
       <div class="karte">
         <div class="kennung"><b>5</b> Der Morgen</div>
-        <p>Montagmorgen. Wasser im 3. OG. Der Estrich ist nass, die Wände saugen sich voll, die Leitungsdosen stehen unter Wasser. Der Bauleiter macht alles richtig: Fotos, Meldung, Trocknung.</p>
-        <p>Und schon jetzt gibt es zwei verschiedene Dinge: <strong class="rot">eine mangelhafte Abdichtung</strong> – und <strong class="orange">Schäden an Leistungen, die mangelfrei waren</strong>.</p>
+        <p>Am Montag steht im dritten Obergeschoss Wasser. Der Estrich ist durchfeuchtet, die Wände sind bis in 30 cm Höhe nass, auch die Leitungsdosen haben Wasser abbekommen. Der Bauleiter fotografiert alles, informiert den Bauherrn und den Versicherer und beauftragt eine Trocknungsfirma.</p>
         <div class="stimme" aria-live="polite">
           <span class="wer">Sicht: <span class="wer-name">Bauherr</span></span>
           <p data-p="bh">„Einzug ist am 1. September. Wird das noch was?“</p>
@@ -652,8 +666,7 @@ footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
     <section class="szene" data-s="6">
       <div class="karte">
         <div class="kennung"><b>6</b> Der Schriftverkehr</div>
-        <p>Jetzt schreibt jeder. Der Generalunternehmer zeigt den Mangel an. Der Dachdecker zeigt auf den Schutt im Ablauf und auf die Planung. Der Bauherr meldet den Schaden seiner Bauleistungsversicherung.</p>
-        <p>Und alle warten.</p>
+        <p>Der Generalunternehmer zeigt dem Dachdecker den Mangel an. Der Dachdecker verweist auf den Bauschutt im Ablauf und auf die fehlende Zeichnung der Ecke. Der Bauherr meldet den Schaden seiner Bauleistungsversicherung.</p>
         <div class="stimme" aria-live="polite">
           <span class="wer">Sicht: <span class="wer-name">Bauherr</span></span>
           <p data-p="bh">„Ich habe die Versicherung doch genau für so etwas abgeschlossen.“</p>
@@ -667,8 +680,7 @@ footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
     <section class="szene" data-s="7">
       <div class="karte">
         <div class="kennung"><b>7</b> Die Ablehnung</div>
-        <p>Drei Wochen später kommt die Antwort: Ausführungsmangel – nicht versichert.</p>
-        <p>Der Satz ist nicht falsch. Aber er wird hier über alles gelegt: über die Abdichtung <em>und</em> über Estrich, Wände und Leitungen.</p>
+        <p>Drei Wochen später lehnt der Versicherer ab. Sein Sachverständiger hat eine mangelhafte Abdichtung festgestellt, und Mängel sind nach den Bedingungen nicht versichert. Für die <strong class="rot">Ecke der Abdichtung</strong> trifft das zu. <strong class="orange">Estrich, Trockenbau und Elektroinstallation</strong> waren jedoch in Ordnung, bis das Wasser kam. Zu ihnen sagt das Schreiben nichts.</p>
         <div class="stimme" aria-live="polite">
           <span class="wer">Sicht: <span class="wer-name">Bauherr</span></span>
           <p data-p="bh">„Dann zahlt eben der Generalunternehmer.“</p>
@@ -681,27 +693,25 @@ footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
     </section>
     <section class="szene" data-s="8">
       <div class="karte">
-        <div class="kennung"><b>8</b> Die Schlussfrage</div>
-        <p class="groß">Was davon ist Mangel – und was ein versicherter Schaden?</p>
-        <p class="groß">Wer haftet wofür – und welche Police muss eintreten?</p>
+        <div class="kennung"><b>8</b> Was wir in diesem Fall tun</div>
+        <ol class="pruefliste">
+          <li><b>Wir teilen den Schaden auf.</b> Die Abdichtung in der Ecke muss der Dachdecker auf eigene Kosten neu herstellen. Estrich, Wände und Elektroinstallation kommen auf eine zweite Liste, denn diese Arbeiten waren mangelfrei und wurden erst durch das Wasser beschädigt.<br><span class="wer">Beide zusammen</span></li>
+        </ol>
       </div>
     </section>
     <section class="szene" data-s="9">
       <div class="karte">
-        <div class="kennung"><b>9</b> Was wir daraus machen</div>
-        <p>Das ist unsere Arbeit, nicht Ihre. Sie müssen dafür nichts vorbereiten.</p>
-        <ol class="pruefliste">
-          <li><b>Wir trennen das Schadenbild.</b> Die Abdichtung an der Ecke ist der Mangel; sie neu herzustellen, ist Sache des Dachdeckers. Estrich, Wände und Elektro waren mangelfrei und wurden durch ein Ereignis beschädigt – ein eigener Sachschaden. <span class="pm" title="Herr Borck belegt">BO</span><br><span class="wer">Beide zusammen</span></li>
-          <li><b>Wir lesen die Police, statt zu raten.</b> Welche Klausel zu Mängeln wurde vereinbart? Bei marktüblichen Stufen (DE3/LEG2 oder besser) sind Schäden an anderen, mangelfreien Teilleistungen gedeckt. <span class="pm" title="Herr Borck belegt">BO</span><br><span class="wer">Joachim Borck</span></li>
-          <li><b>Wir belegen das Ereignis.</b> Starkregen oder normale Witterung? Mit normaler Witterung musste man rechnen; sie ist regelmäßig ausgeschlossen. Deshalb zählen Wetterdaten und Bautagebuch. <span class="pm" title="Herr Borck belegt">BO</span><br><span class="wer">Joachim Borck</span></li>
-          <li><b>Wir spiegeln die Ablehnung zurück.</b> Einen Ausschluss muss der Versicherer darlegen und beweisen – für jede einzelne Position.<br><span class="wer">Joachim Borck</span></li>
-          <li><b>Wir ordnen die Haftung zu.</b> Dachdecker: Ausführung. Wer musste den Ablauf frei halten? War das Detail vollständig geplant? Das entscheidet über Regress und Anteile. <span class="pm" title="Herr Böttcher prüft">BÖ</span><br><span class="wer">Steffen Böttcher</span></li>
-          <li><b>Wir sichern Fristen und Obliegenheiten.</b> Meldung, Beweise, Verjährung.<br><span class="wer">Beide zusammen</span></li>
+        <div class="kennung"><b>9</b> Was wir außerdem prüfen</div>
+        <ol class="pruefliste" start="2" style="counter-reset:p 1">
+          <li><b>Wir lesen die Bedingungen.</b> Der Versicherer beruft sich auf den Ausschluss für „Mängel der versicherten Lieferungen und Leistungen“. Nach seinem Wortlaut betrifft dieser Ausschluss den Mangel selbst. Manche Policen enthalten zusätzlich eine DE- oder LEG-Klausel, und dann zählt die vereinbarte Stufe. DE1 und LEG1 schließen auch die Folgeschäden aus. Ab DE3 oder LEG2 sind Schäden an anderen, mangelfreien Teilen grundsätzlich versichert. <span class="pm" title="Herr Borck bestätigt: Klauselstufen">BO</span><br><span class="wer">Joachim Borck</span></li>
+          <li><b>Wir belegen das Wetter.</b> Schäden durch normale Witterung sind in der Regel ausgeschlossen. Ob 19 Liter in einer halben Stunde im Mai an diesem Ort noch normal sind, zeigen die Messwerte der nächsten Wetterstation. <span class="pm" title="Herr Borck bestätigt: Fachliche Freigabe">BO</span><br><span class="wer">Joachim Borck</span></li>
+          <li><b>Wir bereiten uns auf die Einwände vor.</b> Der Versicherungsnehmer muss den Versicherungsfall beweisen, der Versicherer den Ausschluss. Schwierig ist in diesem Fall der Eintrag „Notüberlauf offen“. Der Versicherer wird sagen, der Wasserschaden sei vorhersehbar gewesen. Nach den üblichen Bedingungen schadet dem Versicherungsnehmer dabei nur grobe Fahrlässigkeit, und dann darf der Versicherer die Leistung kürzen. Wir klären deshalb, was der Bauherr wusste und wessen Wissen er sich zurechnen lassen muss. <span class="pm" title="Herr Borck bestätigt: Fachliche Freigabe">BO</span><br><span class="wer">Joachim Borck</span></li>
+          <li><b>Wir klären die Haftung.</b> Wer musste den Dachablauf sauber halten, und hätte der Architekt die Innenecke gesondert zeichnen müssen? Davon hängt ab, wer neben dem Dachdecker haftet. Sind die beteiligten Firmen mitversichert, kann der Regress des Versicherers gegen sie eingeschränkt sein. <span class="pm" title="Herr Böttcher prüft: Haftung, Planung der Ecke">BÖ</span><br><span class="wer">Steffen Böttcher</span></li>
+          <li><b>Wir notieren die Fristen.</b> Wir halten fest, wann der Schaden gemeldet wurde, welche Beweise noch zu sichern sind und wann die Ansprüche verjähren.<br><span class="wer">Beide zusammen</span></li>
         </ol>
-        <p>So wird aus einem Streit über „Mangel ja oder nein“ eine Liste von Positionen, und jede Position hat eine Adresse.</p>
-        <p><b>Für Versicherer gilt derselbe Weg in die andere Richtung:</b> Was ist wirklich Mangel? Hält der Witterungsausschluss? Wo ist Regress möglich?</p>
-        <p><a class="knopf" href="#pruefung">Ihr Fall sieht ähnlich aus? Prüfung anfragen</a></p>
-        <p class="hinweis-erfunden">Frei gebildeter Fall. Namen, Orte, Daten und Zahlen sind erfunden.</p>
+        <p>Versicherer beauftragen uns mit denselben Fragen. Für sie prüfen wir, ob ein Ausschluss greift und von wem sie ihr Geld zurückverlangen können.</p>
+        <p><a class="knopf" href="#kontakt">Ablehnung prüfen lassen</a></p>
+        <p class="hinweis-erfunden">Namen, Orte, Daten und Zahlen sind erfunden.</p>
       </div>
     </section>
   </div>
@@ -830,14 +840,14 @@ footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
 
           <!-- Ansicht 3: Explosionszeichnung -->
           <g class="zg zg-explo">
-            <text class="bem gross" x="20" y="34">Das übernehmen wir, Schicht für Schicht</text>
+            <text class="bem gross" x="20" y="34">Unsere Prüfung, Punkt für Punkt</text>
             <g transform="translate(70 380)">
-              <g class="platte" style="--i:0"><polygon points="0,0 330,0 410,-34 80,-34"/><text class="bem" x="110" y="-12">6 Fristen gesichert</text><path class="haken" pathLength="1" d="M28 -18l7 7 14-14"/></g>
-              <g class="platte" style="--i:1"><polygon points="0,0 330,0 410,-34 80,-34"/><text class="bem" x="110" y="-12">5 Haftung zugeordnet</text><path class="haken" pathLength="1" d="M28 -18l7 7 14-14"/></g>
-              <g class="platte" style="--i:2"><polygon points="0,0 330,0 410,-34 80,-34"/><text class="bem" x="110" y="-12">4 Ablehnung beantwortet</text><path class="haken" pathLength="1" d="M28 -18l7 7 14-14"/></g>
-              <g class="platte" style="--i:3"><polygon points="0,0 330,0 410,-34 80,-34"/><text class="bem" x="110" y="-12">3 Ereignis belegt</text><path class="haken" pathLength="1" d="M28 -18l7 7 14-14"/></g>
-              <g class="platte" style="--i:4"><polygon points="0,0 330,0 410,-34 80,-34"/><text class="bem" x="110" y="-12">2 Police geprüft</text><path class="haken" pathLength="1" d="M28 -18l7 7 14-14"/></g>
-              <g class="platte" style="--i:5"><polygon points="0,0 330,0 410,-34 80,-34" style="stroke:var(--rot)"/><text class="bem" x="110" y="-12">1 Schadenbild getrennt</text><path class="haken" pathLength="1" d="M28 -18l7 7 14-14"/></g>
+              <g class="platte" style="--i:0"><polygon points="0,0 330,0 410,-34 80,-34"/><text class="bem" x="110" y="-12">6 Fristen notiert</text><path class="haken" pathLength="1" d="M28 -18l7 7 14-14"/></g>
+              <g class="platte" style="--i:1"><polygon points="0,0 330,0 410,-34 80,-34"/><text class="bem" x="110" y="-12">5 Haftung geklärt</text><path class="haken" pathLength="1" d="M28 -18l7 7 14-14"/></g>
+              <g class="platte" style="--i:2"><polygon points="0,0 330,0 410,-34 80,-34"/><text class="bem" x="110" y="-12">4 Einwände vorbereitet</text><path class="haken" pathLength="1" d="M28 -18l7 7 14-14"/></g>
+              <g class="platte" style="--i:3"><polygon points="0,0 330,0 410,-34 80,-34"/><text class="bem" x="110" y="-12">3 Wetter belegt</text><path class="haken" pathLength="1" d="M28 -18l7 7 14-14"/></g>
+              <g class="platte" style="--i:4"><polygon points="0,0 330,0 410,-34 80,-34"/><text class="bem" x="110" y="-12">2 Bedingungen gelesen</text><path class="haken" pathLength="1" d="M28 -18l7 7 14-14"/></g>
+              <g class="platte" style="--i:5"><polygon points="0,0 330,0 410,-34 80,-34" style="stroke:var(--rot)"/><text class="bem" x="110" y="-12">1 Schaden aufgeteilt</text><path class="haken" pathLength="1" d="M28 -18l7 7 14-14"/></g>
             </g>
           </g>
         </svg>
@@ -852,6 +862,7 @@ footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
             <tr><th>Plan</th><td>A-DET-07 Detail Attikaanschluss</td></tr>
             <tr><th>Maßstab</th><td>1:10</td></tr>
             <tr><th>Anschlusshöhe</th><td>15 cm über OK Belag</td></tr>
+            <tr><th>Innenecke D/2</th><td>nicht gesondert dargestellt</td></tr>
             <tr><th>Entwässerung</th><td>Dachablauf DN 100, Notüberlauf durch Attika</td></tr>
             <tr><th>Freigabe</th><td>Bauleitung GU</td></tr>
           </table>
@@ -934,7 +945,6 @@ footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
             <div>Ort</div><div>BV Bürohaus Gartenstraße, 3. OG, Achse D</div>
             <div>Hergang</div><div><mark data-p="bh vr">Wassereintritt nach Starkregen über Attika</mark></div>
             <div>Betroffen</div><div><mark data-p="ag">Estrich, Trockenbau, Elektro</mark></div>
-            <div>Schätzung</div><div><span class="pm" title="Betrag erfinden oder weglassen">OFFEN</span></div>
           </div>
           <p class="fussnote">Unterlage erfunden.</p>
         </div>
@@ -950,10 +960,10 @@ footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
           <div class="posliste" id="posliste">
             <div class="kopfzeile r">Der Mangel</div>
             <div class="kopfzeile o">Schaden an anderem</div>
-            <div class="pos o" data-k="o">Estrich 3. OG ausbauen und neu einbauen</div>
+            <div class="pos o" data-k="o">Estrich 3. OG erneuern</div>
             <div class="pos r" data-k="r">Neuherstellung Abdichtung Ecke D/2</div>
             <div class="pos o" data-k="o">Trockenbauwände unten erneuern</div>
-            <div class="pos o" data-k="o">Elektro: Dosen und Leitungen prüfen, tauschen</div>
+            <div class="pos o" data-k="o">Elektro prüfen, tauschen</div>
             <div class="pos o" data-k="o">Bautrocknung</div>
             <div class="pos o frage" data-k="o">? Bauzeitverlängerung</div>
           </div>
@@ -965,182 +975,91 @@ footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
 
 <!-- ===== Weitere Akten ===== -->
 <section class="abschnitt" id="akten">
-  <h2>Drei weitere Akten</h2>
-  <p class="einl">Jeder Bauschaden hat seine eigene Stelle, an der sich alles entscheidet. Manchmal liegt sie in der Police, bevor der erste Spaten in der Erde ist.</p>
+  <h2>Drei weitere Beispiele</h2>
+  <p class="einl">Auch diese Fälle sind erfunden.</p>
   <div class="akten">
     <article class="akte-k">
-      <div class="nr">Akte 2</div>
       <h3>Die Decke</h3>
-      <p class="frage">Was wäre mit DE3 gedeckt gewesen – und wer hätte das bei Vertragsschluss sehen müssen?</p>
+      <p>Eine Decke über dem Erdgeschoss wird betoniert. Die Bewehrung ist falsch eingebaut, und beim Ausschalen bemerkt es niemand. Als die letzten Stützen entfernt werden, gibt ein Feld nach und beschädigt Mauerwerk und Installation.</p>
+      <p>Im Versicherungsschein steht die Klausel DE1. Sie schließt alle Schäden aus, die auf einen Mangel zurückgehen. Mit DE3 wäre Versicherungsschutz für Mauerwerk und Installation grundsätzlich möglich gewesen, meist gegen eine höhere Prämie. Deshalb prüfen wir Policen auch, bevor der Vertrag geschlossen wird.</p>
       <details>
-        <summary>Akte aufschlagen</summary>
-        <ol class="etappen">
-          <li>Bewehrungsplan.</li>
-          <li>Bautagebuch Rohbauer: <i>„Decke über EG betoniert, 62 m³.“</i></li>
-          <li>Ausschalen: Die Decke hängt durch, die Bewehrung liegt zu tief.</li>
-          <li>Notabstützung, Weiterbau.</li>
-          <li class="knall">Beim Rückbau der Stützen gibt ein Feld nach. Mauerwerk, Installation und Gerüst werden beschädigt.</li>
-          <li>Im Versicherungsschein steht die Klausel DE1.</li>
-        </ol>
+        <summary>Klauselstufen vergleichen</summary>
         <div class="regler">
           <label for="de">Klauselstufe <output id="de-wert">DE1</output></label>
           <input id="de" type="range" min="1" max="5" step="1" value="1">
-          <div class="teile" aria-live="polite"><span data-ab="3">Mauerwerk</span><span data-ab="3">Installation</span><span data-ab="3">Gerüst</span><span data-ab="9">Decke selbst</span></div>
-          <p class="fussnote" style="font:400 .72rem/1.35 var(--f-plan);margin:.6rem 0 0;color:#555">Vereinfachte Darstellung. <span class="pm" title="Herr Borck trägt die Zuordnung je Stufe ein">BO</span> Zuordnung je Stufe ist ein Platzhalter.</p>
+          <dl class="werte" aria-live="polite">
+            <dt>Mauerwerk und Installation</dt><dd id="de-teile">nicht versichert</dd>
+            <dt>Decke</dt><dd id="de-decke">nicht versichert</dd>
+          </dl>
+          <p class="fussnote">Das Gerüst ist nur versichert, wenn die Police es ausdrücklich einschließt. <span class="pm" title="Herr Borck bestätigt: Werte DE1 bis DE5">BO</span></p>
         </div>
       </details>
-      <p class="botschaft">Was versichert ist, entscheidet sich oft vor dem ersten Spatenstich.</p>
-      <p class="hinweis-erfunden" style="color:#5a4e3a">Frei gebildeter Fall.</p>
     </article>
 
     <article class="akte-k">
-      <div class="nr">Akte 3</div>
       <h3>Die Pressverbindung</h3>
-      <p class="frage">Welche Positionen sind Erfüllung, welche Drittschaden – und wer zahlt das Aufstemmen?</p>
-      <details>
-        <summary>Akte aufschlagen</summary>
-        <ol class="etappen">
-          <li>Strangschema.</li>
-          <li>Bautagebuch Installateur: <i>„Pressfittings verpresst, Druckprobe i. O.“</i></li>
-          <li>Abnahme.</li>
-          <li class="knall">Acht Monate später: Wasser in zwei Wohnungen.</li>
-          <li>Die Gebäudeversicherung zahlt und nimmt den Installateur in Regress.</li>
-          <li>Dessen Haftpflicht lehnt ab: <i>„Erfüllungsschaden.“</i></li>
-        </ol>
-      </details>
-      <p class="botschaft">Beide Seiten in einer Akte: Versicherer zahlt, Versicherer nimmt Regress, Versicherer lehnt ab.</p>
-      <p class="hinweis-erfunden" style="color:#3c4a37">Frei gebildeter Fall.</p>
+      <p>Acht Monate nach der Abnahme löst sich eine Pressverbindung, und Wasser läuft in zwei Wohnungen. Die Gebäudeversicherung bezahlt den Schaden und verlangt das Geld vom Installateur zurück. Dessen Betriebshaftpflicht lehnt ab und nennt als Grund „Erfüllungsschaden“.</p>
+      <p>Die neue Verbindung muss der Installateur selbst bezahlen. Die nassen Böden und Wände sind Folgeschäden, für die grundsätzlich die Haftpflicht aufkommt. Muss die Wand nur für die Reparatur geöffnet werden, kommt es auf die Bedingungen an, denn diese Kosten sind oft nur nach besonderer Vereinbarung versichert. <span class="pm" title="Herr Borck bestätigt: Fachliche Freigabe">BO</span></p>
     </article>
 
     <article class="akte-k">
-      <div class="nr">Akte 4</div>
       <h3>Die Baugrube</h3>
-      <p class="frage">Wer haftet dem Nachbarn, auch ohne Verschulden – und welche Police tritt am Ende ein?</p>
-      <details>
-        <summary>Akte aufschlagen</summary>
-        <ol class="etappen">
-          <li>Lageplan mit Baugrube an der Grenze.</li>
-          <li>Bautagebuch Tiefbau: <i>„Spundwand eingerüttelt“</i>, <i>„Wasserhaltung in Betrieb“</i>.</li>
-          <li class="knall">Brief des Nachbarn mit Rissfotos.</li>
-          <li>Drei Versicherer schreiben „nicht zuständig“.</li>
-        </ol>
-      </details>
-      <p class="botschaft">Wer den Zustand vor Baubeginn nicht festhält, streitet später über jeden Riss.</p>
-      <p class="hinweis-erfunden" style="color:#5a3f38">Frei gebildeter Fall.</p>
+      <p>An der Grundstücksgrenze wird eine Baugrube ausgehoben. Die Tiefbaufirma rüttelt Spundwände ein und senkt das Grundwasser ab. Kurz darauf meldet der Nachbar Risse in seinem Haus.</p>
+      <p>Der Bauherr kann dem Nachbarn auch dann einen Ausgleich schulden, wenn er selbst nichts falsch gemacht hat. Bauherr, Tiefbaufirma und Planer haben jeweils eine eigene Haftpflichtversicherung, und alle drei Versicherer halten sich für nicht zuständig. Wir klären, wer dem Nachbarn haftet und welche Police dafür eintritt. Am leichtesten gelingt das, wenn der Zustand des Nachbarhauses vor Baubeginn dokumentiert wurde. <span class="pm" title="Herr Böttcher prüft: Nachbarschäden">BÖ</span></p>
     </article>
-  </div>
-</section>
-
-<!-- ===== Festpreisprüfung ===== -->
-<section class="abschnitt" id="pruefung">
-  <h2>Ist hier noch etwas zu retten?</h2>
-  <p class="einl">Ein Schaden ist da. Die Versicherung hat abgelehnt oder antwortet nicht, oder der Bauprozess läuft schon. Dann zählt eine schnelle, belastbare Einschätzung aus beiden Blickwinkeln – aus Bau und aus Versicherung.</p>
-  <div class="pruefung">
-    <ul class="ergebnis">
-      <li><b>Eine Ampel</b> für jeden Anspruch und jede Police <span class="ampel" aria-hidden="true"><i style="background:var(--rot)"></i><i style="background:#E0B321"></i><i style="background:var(--gruen)"></i></span></li>
-      <li><b>Die Positionsliste</b>, getrennt nach Mangel und Schaden an anderem</li>
-      <li><b>Fristen und Sofortmaßnahmen</b></li>
-      <li><b>Einen Entwurf</b> für die Deckungsanfrage oder die Stellungnahme</li>
-      <li><b>Ein kurzes Gespräch</b> über das Ergebnis</li>
-    </ul>
-    <div class="preisblatt">
-      <h3><span class="pm" title="Name noch offen: Rettungsprüfung Bau / Was-geht-noch-Check / Bau-Deckungscheck">OFFEN</span> Rettungsprüfung Bau</h3>
-      <ol>
-        <li>Sie senden, was Sie haben. Für den Anfang reicht das Ablehnungsschreiben.</li>
-        <li>Wir sagen Ihnen sofort, was noch fehlt, und prüfen.</li>
-        <li>Sie erhalten das Ergebnis innerhalb von zwei Werktagen, sobald die nötigen Unterlagen da sind.</li>
-      </ol>
-      <div class="preis"><span class="pm" title="Festpreis noch offen">OFFEN</span> € <small>zzgl. USt. für Unternehmen.<br>Für Verbraucher gilt ein gesondertes Angebot.</small></div>
-      <a class="knopf" href="#kontakt">Prüfung anfragen</a>
-    </div>
   </div>
 </section>
 
 <!-- ===== Leistungen ===== -->
 <section class="abschnitt">
-  <h2>Beraten, verhandeln, vor Gericht vertreten</h2>
-  <p class="einl">Die Prüfung ist der Anfang. Auf Wunsch übernehmen wir danach den ganzen Fall, vom ersten Schreiben bis zum Prozess.</p>
-  <div class="leistungen">
-    <div><h3>Deckungsprozess</h3><p>Durchsetzung oder Abwehr von Ansprüchen aus Bauleistungs-, Haftpflicht- und Planerpolicen.</p></div>
-    <div><h3>Bauprozess mit Blick auf die Police</h3><p>Werklohn, Mängel und Schadensersatz, ohne dass die Versicherung aus dem Blick gerät.</p></div>
-    <div><h3>Regress</h3><p>Zwischen Versicherern, Unternehmern und Planern.</p></div>
-    <div><h3>Vor dem Bau</h3><p>Bauleistungs- und Projektversicherungen prüfen und gestalten: Klauselstufe, Mitversicherte, Laufzeit. Beweissicherung an Nachbargebäuden.</p></div>
-    <div><h3>Sicherheiten</h3><p>Gewährleistungs- und Vertragserfüllungsbürgschaften.</p></div>
-  </div>
-</section>
-
-<!-- ===== Team ===== -->
-<section class="abschnitt" id="team">
-  <h2>Zwei Fachrichtungen an einem Tisch</h2>
-  <p class="einl">Wir arbeiten seit mehr als zwei Jahrzehnten zusammen und beraten bundesweit. <a href="https://borckboettcher.de" rel="noopener">Mehr über die Kanzlei auf borckboettcher.de</a></p>
-  <div class="team">
-    <div class="person">
-      <img src="portraet-borck.jpg" width="900" height="990" loading="lazy" alt="Porträt von Rechtsanwalt Joachim Borck">
-      <h3>Joachim Borck</h3>
-      <div class="titel">Fachanwalt für Versicherungsrecht<br>Fachanwalt für Verkehrsrecht</div>
-      <p class="satz">„Bei einer Ablehnung schaue ich zuerst, worüber das Schreiben nichts sagt.“ <span class="pm" title="Vorschlag, von Herrn Borck noch nicht bestätigt">VORSCHLAG</span></p>
-      <ul>
-        <li>Rechtsanwalt seit 1997.</li>
-        <li>Seit 2008 Vorsitzender des Fachanwaltsausschusses Versicherungsrecht der Rechtsanwaltskammer Sachsen.</li>
-        <li>Vertritt Versicherungsnehmer und Versicherer in Deckungs- und Haftungsfragen.</li>
-      </ul>
-    </div>
-    <div class="person">
-      <img src="portraet-boettcher.jpg" width="900" height="990" loading="lazy" alt="Porträt von Rechtsanwalt Steffen Böttcher">
-      <h3>Steffen Böttcher <span class="pm" title="Von Herrn Böttcher selbst prüfen lassen">OFFEN</span></h3>
-      <div class="titel">Fachanwalt für Bau- und Architektenrecht<br>Fachanwalt für Arbeitsrecht</div>
-      <p class="satz">Hier ist Platz für einen eigenen Satz. <span class="pm" title="Satz von Herrn Böttcher">OFFEN</span></p>
-      <ul>
-        <li>Rechtsanwalt seit 1999.</li>
-        <li>Seit über 20 Jahren im Bau- und Architektenrecht tätig, vor allem für mittelständische Bauunternehmen, Bauträger und Architekturbüros.</li>
-      </ul>
-    </div>
+  <h2>Was wir nach der Prüfung für Sie übernehmen</h2>
+  <div class="leistungen" style="margin-top:2.2rem">
+    <div><h3>Streit mit dem Versicherer</h3><p>Wir verhandeln mit dem Versicherer und klagen, wenn er bei seiner Ablehnung bleibt. Das umfasst Bauleistungsversicherungen und die Haftpflichtversicherungen von Unternehmern und Planern. Für Versicherer wehren wir unbegründete Ansprüche ab.</p></div>
+    <div><h3>Bauprozess</h3><p>Wir vertreten Sie im Streit um Werklohn, Mängel und Schadensersatz. Dabei achten wir darauf, dass Ihr Versicherer rechtzeitig informiert wird und Ihr Vortrag im Prozess zum Versicherungsschutz passt.</p></div>
+    <div><h3>Regress</h3><p>Wir setzen Ansprüche zwischen Versicherern, Unternehmern und Planern durch oder wehren sie ab.</p></div>
+    <div><h3>Versicherung vor Baubeginn</h3><p>Wir prüfen Bauleistungs- und Projektversicherungen, bevor Sie unterschreiben. Dabei geht es um die Klausel zu Mängeln, die mitversicherten Firmen und das Ende des Versicherungsschutzes. Stehen Nachbargebäude nah an der Baugrube, begleiten wir die Beweissicherung.</p></div>
+    <div><h3>Bürgschaften</h3><p>Wir prüfen Vertragserfüllungs- und Gewährleistungsbürgschaften, achten auf die Fristen und machen Ansprüche daraus geltend.</p></div>
   </div>
 </section>
 
 <!-- ===== FAQ ===== -->
 <section class="abschnitt" id="fragen">
   <h2>Häufige Fragen</h2>
-  <p class="einl"></p>
-  <div class="faq">
-    <details><summary>Ist ein Baumangel versichert?</summary><div><p>Der Mangel selbst in der Regel nicht. Wer fehlerhaft baut, muss nachbessern. Anders ist es bei Schäden, die der Mangel an anderen Teilen des Bauwerks oder an fremden Sachen verursacht. Dafür kann Versicherungsschutz bestehen. <span class="pm" title="Herr Borck belegt">BO</span></p></div></details>
-    <details><summary>Was ist ein Mangelfolgeschaden?</summary><div><p>Ein Schaden, der durch einen Mangel entsteht, aber außerhalb der mangelhaften Leistung liegt. Ein Beispiel: Die zu niedrige Abdichtung an der Attika ist der Mangel. Der durchnässte Estrich im Geschoss darunter ist der Folgeschaden.</p></div></details>
-    <details><summary>Bauleistungs-, Betriebshaftpflicht- oder Baugewährleistungsversicherung – was deckt was?</summary><div>
-      <p>Die <b>Bauleistungsversicherung</b> schützt das entstehende Bauwerk vor unvorhergesehenen Schäden. Wann der Schutz endet, steht in den Bedingungen, im Hochbau oft schon mit der Bezugsfertigkeit oder kurz nach Beginn der Nutzung.</p>
-      <p>Die <b>Betriebshaftpflicht</b> deckt Schäden, die ein Unternehmer anderen zufügt, und wehrt unberechtigte Ansprüche ab.</p>
-      <p>Die <b>Baugewährleistungsversicherung</b> kann Mängelansprüche nach der Abnahme abdecken.</p>
-      <p>Was im Einzelfall gilt, steht in den vereinbarten Bedingungen. <span class="pm" title="Herr Borck belegt">BO</span></p></div></details>
-    <details><summary>Die Versicherung hat abgelehnt. Ist das endgültig?</summary><div><p>Nicht unbedingt. Eine Ablehnung ist eine Rechtsauffassung. Es lohnt sich zu prüfen, ob sie den ganzen Schaden betrifft oder nur den Mangel, und ob der Ausschluss für jede Position trägt.</p></div></details>
-    <details><summary>Warum ist das Bautagebuch so wichtig?</summary><div><p>Es hält fest, was wann gebaut wurde, wie das Wetter war und was auffiel. Danach entscheidet sich oft, ob ein Ereignis versichert war und wer wofür verantwortlich ist.</p></div></details>
-    <details><summary>Welche Fristen muss ich beachten?</summary><div><p>Den Schaden sofort melden und dokumentieren und nichts vorschnell beseitigen. Ansprüche gegen den Versicherer verjähren regelmäßig in drei Jahren, Mängelansprüche am Bauwerk haben eigene Fristen. Im Zweifel früh prüfen lassen. <span class="pm" title="Herr Borck belegt">BO</span></p></div></details>
-    <details><summary>Was kostet die Prüfung?</summary><div><p>Für Unternehmen gilt ein Festpreis von <span class="pm" title="Festpreis noch offen">OFFEN</span> € zzgl. USt. Die weitere Vertretung rechnen wir nach Vereinbarung oder nach dem RVG ab. Das besprechen wir vorher.</p></div></details>
-    <details><summary>Sie vertreten auch Versicherer. Ist das ein Problem?</summary><div><p>Nein. Wir kennen beide Seiten, und deshalb sind unsere Einschätzungen realistisch. Vor jedem Mandat prüfen wir, ob ein Interessenkonflikt besteht. In derselben Sache vertreten wir nie beide Seiten.</p></div></details>
-    <details><summary>Beraten Sie bundesweit?</summary><div><p>Ja, in ganz Deutschland. Unterlagen kommen digital zu uns, und Besprechungen führen wir auf Wunsch per Video.</p></div></details>
-    <details><summary>Für wen ist das Angebot gedacht?</summary><div><p>Für Bauunternehmen und Handwerksbetriebe, Bauherren und Bauträger, Architekten und Ingenieure, Versicherer und Makler.</p></div></details>
+  <div class="faq" style="margin-top:2rem">
+    <details><summary>Ist ein Baumangel versichert?</summary><div><p>Der Mangel selbst ist in der Bauleistungs- und der Haftpflichtversicherung in der Regel nicht versichert. Wer fehlerhaft baut, muss auf eigene Kosten nachbessern. Beschädigt der Mangel andere Teile des Bauwerks oder fremde Sachen, kann dieser Schaden versichert sein. <span class="pm" title="Herr Borck bestätigt: Fachliche Freigabe">BO</span></p></div></details>
+    <details><summary>Was ist ein Mangelfolgeschaden?</summary><div><p>Ein Mangelfolgeschaden entsteht durch einen Mangel, liegt aber außerhalb der mangelhaften Leistung. Reicht die Abdichtung am Flachdach nicht hoch genug, ist das der Mangel. Der durchnässte Estrich darunter ist der Folgeschaden.</p></div></details>
+    <details><summary>Welche Versicherung ist wofür da?</summary><div><p>Die Bauleistungsversicherung zahlt bei unvorhergesehenen Schäden am entstehenden Bauwerk. Wann der Schutz endet, steht in den Bedingungen, im Hochbau oft schon mit der Bezugsfertigkeit oder kurz nach Beginn der Nutzung. Die Betriebshaftpflicht übernimmt Schäden, die ein Unternehmer anderen zufügt, und wehrt unberechtigte Ansprüche ab. Eine Baugewährleistungsversicherung kann die Beseitigung von Mängeln bezahlen, die erst nach der Abnahme entdeckt werden. <span class="pm" title="Herr Borck bestätigt: Fachliche Freigabe">BO</span></p></div></details>
+    <details><summary>Die Versicherung hat abgelehnt. Ist das endgültig?</summary><div><p>Eine Ablehnung gibt die Rechtsauffassung des Versicherers wieder. Sie können ihr widersprechen und Ihren Anspruch vor Gericht durchsetzen. Wir prüfen zuerst, ob die Begründung den ganzen Schaden betrifft oder nur den Mangel.</p></div></details>
+    <details><summary>Wir haben den Schaden zu spät gemeldet. Verlieren wir den Versicherungsschutz?</summary><div><p>Das hängt davon ab, wie es zu der Verspätung kam. Bei einfacher Fahrlässigkeit bleibt der Schutz bestehen. Bei grober Fahrlässigkeit darf der Versicherer kürzen, bei Vorsatz kann er die Zahlung ganz verweigern. Hat die Verspätung die Prüfung des Schadens nicht beeinträchtigt, muss er in der Regel trotzdem zahlen. Das gilt nicht bei Arglist. <span class="pm" title="Herr Borck bestätigt: verspätete Meldung">BO</span></p></div></details>
+    <details><summary>Was müssen wir nach einem Schaden sofort tun?</summary><div><p>Melden Sie den Schaden allen Versicherern, die in Betracht kommen. Fotografieren Sie die Schadenstelle und sichern Sie Bautagebuch und Wetterdaten. Begrenzen Sie den Schaden, etwa durch Abdecken und Trocknen. Bevor Sie beschädigte Teile ausbauen, sollte der Versicherer sie besichtigen können.</p></div></details>
+    <details><summary>Welche Fristen gelten?</summary><div><p>Ansprüche gegen den Versicherer verjähren in der Regel nach drei Jahren, gerechnet ab dem Ende des Jahres, in dem der Anspruch entstanden ist und Sie davon wussten. Haben Sie den Schaden gemeldet, läuft die Frist nicht weiter, bis Ihnen die Entscheidung des Versicherers in Textform zugeht. Für Mängel an Bauwerken gelten nach dem BGB fünf Jahre ab der Abnahme, nach der VOB/B vier Jahre, wenn nichts anderes vereinbart ist. <span class="pm" title="Herr Borck bestätigt: Fristen">BO</span></p></div></details>
+    <details><summary>Was kostet die Prüfung?</summary><div><p>Unternehmen zahlen einen Festpreis von [1.500 €] <span class="pm" title="Festpreis noch offen, Betrag nur Beispiel">OFFEN</span> zuzüglich Umsatzsteuer. Beauftragen Sie uns danach mit der Vertretung, rechnen wir nach dem Rechtsanwaltsvergütungsgesetz oder nach einer schriftlichen Vereinbarung ab. Die Kosten besprechen wir vorher mit Ihnen.</p></div></details>
+    <details><summary>Sie vertreten auch Versicherer. Auf wessen Seite stehen Sie?</summary><div><p>Auf der Seite des Mandanten, der uns beauftragt. Vor jedem Mandat prüfen wir, ob ein Interessenkonflikt besteht. Wenn ja, lehnen wir den Auftrag ab. Aus der Arbeit für Versicherer wissen wir, wie Ablehnungen entstehen und welche Belege ein Sachbearbeiter braucht, um seine Entscheidung zu ändern.</p></div></details>
+    <details><summary>Wen beraten Sie?</summary><div><p>Wir beraten Bauunternehmen, Handwerksbetriebe, Bauherren, Bauträger, Architekten, Ingenieure, Makler und Versicherer in ganz Deutschland. Besprechungen sind auch per Video möglich.</p></div></details>
   </div>
 </section>
 
 <!-- ===== Kontakt ===== -->
 <section class="abschnitt" id="kontakt">
-  <h2>Schlagen Sie uns Ihre Akte auf</h2>
-  <p class="einl">Für den Anfang reicht das Ablehnungsschreiben oder ein Foto davon. Den Rest sortieren wir mit Ihnen.</p>
+  <h2>Schicken Sie uns das Ablehnungsschreiben</h2>
+  <p class="einl">Ein Foto genügt. Schreiben Sie dazu, wann der Schaden eingetreten ist und unter welcher Nummer wir Sie erreichen. Wir melden uns [am nächsten Werktag] <span class="pm" title="Antwortzeit noch offen">OFFEN</span> und sagen Ihnen, welche Unterlagen wir für die Prüfung brauchen.</p>
   <div class="kontakt">
     <div>
-      <p class="anruf"><b>Lieber erst sprechen?</b> Rufen Sie an oder bitten Sie um Rückruf. <span class="pm" title="Telefonnummer und Rückrufweg noch offen">OFFEN</span></p>
+      <p class="anruf"><b>Sie möchten erst mit uns sprechen?</b> Rufen Sie an: [Telefonnummer] <span class="pm" title="Telefonnummer noch offen">OFFEN</span></p>
       <details class="spaeter">
-      <summary>Was uns später hilft (für den ersten Kontakt nicht nötig)</summary>
+      <summary>Diese Unterlagen brauchen wir später</summary>
       <ul class="checkliste">
         <li>Versicherungsschein mit allen Bedingungen und Nachträgen</li>
         <li>Schadenmeldung und Schriftverkehr mit dem Versicherer</li>
-        <li>Bauvertrag oder Auftrag, Abnahmeprotokoll (falls vorhanden)</li>
-        <li>Bautagebuch-Auszüge, Fotos, Gutachten, Messprotokolle</li>
-        <li>Liste der Beteiligten und Nachunternehmer</li>
+        <li>Bauvertrag und, falls vorhanden, Abnahmeprotokoll</li>
+        <li>Bautagebuch, Fotos, Gutachten und Messprotokolle</li>
+        <li>Liste der beteiligten Firmen und Planer</li>
       </ul>
       </details>
     </div>
     <div class="preisblatt" style="transform:rotate(.8deg)">
-      <h3>Prüfung anfragen</h3>
-      <p style="margin:0 0 1rem">Der sichere Weg zum Hochladen von Unterlagen ist noch nicht festgelegt. <span class="pm" title="Eigenes Formular oder Verweis auf borckboettcher.de; sicherer Übermittlungsweg">OFFEN</span></p>
+      <h3>Schreiben hochladen <span class="pm" title="Verschlüsselter Weg zum Hochladen noch offen">OFFEN</span></h3>
+      <p style="margin:0 0 1rem">Der sichere Weg zum Hochladen ist noch nicht eingerichtet.</p>
       <a class="knopf" href="https://borckboettcher.de" rel="noopener">Zur Kanzlei-Website</a>
     </div>
   </div>
@@ -1231,8 +1150,14 @@ footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
 
   // Klauselregler (Akte 2)
   var de=document.getElementById('de'), deWert=document.getElementById('de-wert');
-  function stufe(){var v=+de.value;deWert.textContent='DE'+v;
-    document.querySelectorAll('.regler .teile span').forEach(function(s){s.classList.toggle('gedeckt',v>=+s.dataset.ab)})}
+  // Art: n = nicht versichert, b = bedingt, j = versichert
+  var STUFEN={1:[['n','nicht versichert'],['n','nicht versichert']],
+    2:[['b','nicht versichert, soweit die Decke sie trägt'],['n','nicht versichert']],
+    3:[['j','versichert'],['n','nicht versichert']],
+    4:[['j','versichert'],['b','nicht versichert, wenn Bewehrung und Beton als eine Teilleistung gelten']],
+    5:[['j','versichert'],['j','versichert, ohne Kosten für Mangelbeseitigung und Verbesserung']]};
+  function stufe(){var v=+de.value;deWert.textContent='DE'+v;de.setAttribute('aria-valuetext','DE'+v);
+    ['de-teile','de-decke'].forEach(function(id,i){var d=document.getElementById(id);d.textContent=STUFEN[v][i][1];d.className=STUFEN[v][i][0]})}
   de.addEventListener('input',stufe); stufe();
 })();
 </script>
@@ -1458,10 +1383,15 @@ catch(e){$('#d3-ersatz').hidden=false;console.error(e)}
   function q(s){return [].slice.call(document.querySelectorAll(s))}
   function stopps(){
     var ih=innerHeight,l=[];
+    // Längere Abschnitte in Etappen zeigen, damit nichts ungelesen bleibt
+    function etappen(el){var platz=ih-150,teile=Math.max(1,Math.ceil((el.offsetHeight-90)/platz)),w=woerter(el);
+      for(var n=0;n<teile;n++)l.push({y:absY(el)-20+n*platz*.92,t:Math.min(12000,Math.max(4000,w/3.2*1000/teile))})}
     var kopf=document.querySelector('.kopf');
     l.push({y:0,t:lesezeit(kopf)});
     if(schmal()){var an=document.getElementById('anwaelte');if(an)l.push({y:absY(an)-80,t:9000})}
-    ['ablauf','fall'].forEach(function(id){var e=document.getElementById(id);if(e)l.push({y:absY(e)-Math.max(40,(ih-e.offsetHeight)/2),t:lesezeit(e)})});
+    var pr=document.getElementById('pruefung');if(pr)etappen(pr);
+    var te=document.getElementById('team');
+    if(te){if(innerWidth<=760){l.push({y:absY(te),t:lesezeit(te.querySelector('.einl'))});q('.person').forEach(function(p){l.push({y:absY(p)-80,t:lesezeit(p)})})}else etappen(te)}
     var t=document.getElementById('bau');if(t)l.push({y:absY(t)-ih*.12,t:lesezeit(t)});
     q('.d3-schritt').forEach(function(el){var hh=el.offsetHeight;l.push({y:absY(el)-(ih*.6-hh*(schmal()?.75:.85)),t:lesezeit(el.querySelector('.d3-karte')||el)})});
     var a=document.getElementById('akte');if(a)l.push({y:absY(a)-ih*.12,t:lesezeit(a)});
@@ -1475,7 +1405,7 @@ catch(e){$('#d3-ersatz').hidden=false;console.error(e)}
       var y0=absY(k)-oben,teile=Math.max(1,Math.ceil(k.offsetHeight/platz));
       for(var n=0;n<teile;n++)l.push({y:y0+n*platz*.92,t:Math.min(12000,Math.max(3500,woerter(k)/3.2*1000/teile))});
     });
-    ['akten','pruefung','team','kontakt'].forEach(function(id){if(id==='team'&&innerWidth<=760){q('.person').forEach(function(p){l.push({y:absY(p)-80,t:lesezeit(p)})});return}var e=document.getElementById(id);if(e)l.push({y:absY(e)-ih*.08,t:id==='kontakt'?0:7000})});
+    ['akten','kontakt'].forEach(function(id){var e=document.getElementById(id);if(e)l.push({y:absY(e)-ih*.08,t:id==='kontakt'?0:lesezeit(e)})});
     var max=document.documentElement.scrollHeight-ih;
     l.forEach(function(s){s.y=Math.max(0,Math.min(max,Math.round(s.y)))});
     return l;
