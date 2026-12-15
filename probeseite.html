@@ -594,8 +594,11 @@ footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
 
 <!-- ===== 3D-Einleitung ===== -->
 <div class="d3-titel" id="bau">
-  <h2>Wie das Wasser ins dritte Obergeschoss kam</h2>
-  <p>Die Zeichnung zeigt, wie das Geschoss gebaut wurde und an welcher Stelle später Wasser eindrang. Der Fall ist erfunden, das Modell vereinfacht.</p>
+  <h2>Ein Beispielfall: Wasser im Neubau, und der Versicherer lehnt ab</h2>
+  <p>Ein Bürohaus ist noch im Bau. Nach einem Starkregen steht im dritten Obergeschoss Wasser. Estrich, Wände und Elektroleitungen sind beschädigt. Der Bauherr meldet den Schaden seiner Bauleistungsversicherung. Sie lehnt ab, weil der Dachdecker einen Fehler gemacht hat.</p>
+  <p>Muss der Bauherr das hinnehmen? Wir zeigen den Fall von der Planung bis zur Ablehnung und danach, wie wir ihn angehen würden.</p>
+  <p class="wegweiser">Zuerst sehen Sie, wie das Geschoss gebaut wurde und wo das Wasser eindrang. Danach folgt die Bauakte. Der Fall ist erfunden, das Modell vereinfacht.</p>
+  <p class="abkuerzung"><a href="#akten">Beispielfall überspringen</a></p>
 </div>
 <section class="d3-bau" aria-label="3D-Zeichnung vom Rohbau bis zum Schaden">
   <div class="d3-buehne" id="d3-buehne">
@@ -617,10 +620,9 @@ footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
 
 <!-- ===== Die Akte ===== -->
 <div class="akte-titel" id="akte">
-  <h2>Bürohaus Gartenstraße</h2>
-  <p>An den Unterlagen sehen Sie, wie aus einem Ausführungsfehler ein Versicherungsfall wird.</p>
+  <h2>Die Bauakte zum Fall: Bürohaus Gartenstraße</h2>
+  <p>An den Unterlagen sehen Sie, wie aus einem Ausführungsfehler ein Versicherungsfall wird. Beteiligt sind der Bauherr, sein Generalunternehmer, der Dachdecker, die Ausbaufirmen und der Versicherer.</p>
   <p class="hinweis-erfunden">Namen, Orte, Daten und Zahlen sind erfunden.</p>
-  <p class="abkuerzung"><a href="#akten">Beispielfall überspringen</a></p>
 </div>
 
 <div class="akte">
@@ -1384,15 +1386,15 @@ catch(e){$('#d3-ersatz').hidden=false;console.error(e)}
   function stopps(){
     var ih=innerHeight,l=[];
     // Längere Abschnitte in Etappen zeigen, damit nichts ungelesen bleibt
-    function etappen(el){var platz=ih-150,teile=Math.max(1,Math.ceil((el.offsetHeight-90)/platz)),w=woerter(el);
-      for(var n=0;n<teile;n++)l.push({y:absY(el)-20+n*platz*.92,t:Math.min(12000,Math.max(4000,w/3.2*1000/teile))})}
+    function etappen(el,hoechst){var platz=ih-150,teile=Math.max(1,Math.ceil((el.offsetHeight-90)/platz)),w=woerter(el);
+      for(var n=0;n<teile;n++)l.push({y:absY(el)-20+n*platz*.92,t:Math.min(hoechst||12000,Math.max(4000,w/3.2*1000/teile))})}
     var kopf=document.querySelector('.kopf');
     l.push({y:0,t:lesezeit(kopf)});
     if(schmal()){var an=document.getElementById('anwaelte');if(an)l.push({y:absY(an)-80,t:9000})}
     var pr=document.getElementById('pruefung');if(pr)etappen(pr);
     var te=document.getElementById('team');
     if(te){if(innerWidth<=760){l.push({y:absY(te),t:lesezeit(te.querySelector('.einl'))});q('.person').forEach(function(p){l.push({y:absY(p)-80,t:lesezeit(p)})})}else etappen(te)}
-    var t=document.getElementById('bau');if(t)l.push({y:absY(t)-ih*.12,t:lesezeit(t)});
+    var t=document.getElementById('bau');if(t)etappen(t,30000);
     q('.d3-schritt').forEach(function(el){var hh=el.offsetHeight;l.push({y:absY(el)-(ih*.6-hh*(schmal()?.75:.85)),t:lesezeit(el.querySelector('.d3-karte')||el)})});
     var a=document.getElementById('akte');if(a)l.push({y:absY(a)-ih*.12,t:lesezeit(a)});
     var bu=document.getElementById('buehne');
