@@ -446,6 +446,30 @@ footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
 :root[data-modus="dunkel"]{--d3-tinte:#EDEDEA;--d3-linie:#55585C;--d3-beton:#77797C;--d3-daemm:#5A5B57;--d3-bahn:#0F1011;--d3-rot:#FF5C4F;--d3-orange:#FF8A2B}
 .d3-titel{padding:clamp(3rem,7vw,6rem) clamp(1.2rem,5vw,5rem) 0;max-width:62rem}
 .d3-titel p{max-width:42rem;color:var(--text-leise)}
+/* Praxisteil: Zwischenüberschrift und Fallskizzen */
+.praxis{padding:clamp(4rem,9vw,8rem) clamp(1.2rem,5vw,5rem) 0}
+.praxis h2{font-size:clamp(2.3rem,5.2vw,4.6rem);line-height:1.04;max-width:16em;text-wrap:balance}
+.praxis h2 span{display:block}
+.praxis p{max-width:42rem;margin:1.2rem 0 0;font-size:1.15rem;color:var(--text-leise)}
+.praxis+.d3-titel{padding-top:clamp(2.5rem,5vw,4rem)}
+.d3-titel h3{font:700 clamp(1.8rem,3vw + .4rem,2.9rem)/1.1 var(--f-plan);font-stretch:78%;color:var(--tinte);margin:0 0 1.2rem}
+.fall-nr{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin:0 0 .8rem;font:600 1rem/1.2 var(--f-plan);color:var(--tinte)!important}
+.fall-nr b{background:#FFC800;color:#161718;padding:.35rem .6rem;border-radius:2px}
+.skizze{list-style:none;margin:1.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--tinte);background:var(--papier)}
+.skizze li{display:flex;flex-direction:column;min-width:0}
+.skizze li+li{border-left:1.5px solid var(--tinte)}
+.skizze svg{display:block;width:100%;height:clamp(7.5rem,14vw,10.8rem);border-bottom:1.5px solid var(--tinte)}
+.skizze div{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;flex:1}
+.skizze h4{margin:0 0 .35rem;font:700 1.15rem/1.2 var(--f-plan);color:var(--tinte)}
+.skizze p{margin:0;font-size:1rem;line-height:1.5;color:var(--text)}
+.skizze .summe{margin-top:auto;padding-top:.8rem;font:700 clamp(1.35rem,2.1vw,1.9rem)/1.1 var(--f-plan);font-stretch:78%;white-space:nowrap}
+.summe.rot{color:var(--d3-rot)}.summe.orange{color:var(--d3-orange)}
+.d3-titel .fall-frage{margin:1.6rem 0 1.2rem;max-width:26em;font:700 clamp(1.4rem,2.4vw,2rem)/1.2 var(--f-plan);font-stretch:78%;color:var(--tinte);text-wrap:balance}
+.sk-b{fill:var(--d3-beton)}.sk-d{fill:var(--d3-daemm)}.sk-t{fill:var(--tinte)}.sk-r{fill:var(--d3-rot)}.sk-o{fill:var(--d3-orange)}.sk-w{fill:var(--d3-wasser)}.sk-p{fill:var(--papier)}
+.sk-l{fill:none;stroke:var(--tinte);stroke-width:1.5}.sk-g{fill:none;stroke:var(--d3-wasser);stroke-width:2;stroke-linecap:round}.sk-z{fill:none;stroke:var(--tinte-weich);stroke-width:3}
+.sk-s{fill:none;stroke:var(--d3-rot);stroke-width:3}.sk-st{fill:var(--d3-rot);font:700 21px var(--f-plan);letter-spacing:.04em}
+@media(max-width:700px){.skizze{grid-template-columns:1fr}.skizze li{display:grid;grid-template-columns:40% 1fr}.skizze li+li{border-left:0;border-top:1.5px solid var(--tinte)}
+.skizze svg{border-bottom:0;border-right:1.5px solid var(--tinte);height:100%;min-height:8.5rem}.skizze div{padding:.8rem .9rem .9rem}.skizze h4{font-size:1.05rem}.skizze p{font-size:.95rem;line-height:1.4}.skizze .summe{padding-top:.5rem}}
 .d3-bau{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0 2rem;padding:0 clamp(1.2rem,5vw,5rem)}
 .d3-buehne{position:sticky;top:4rem;height:calc(100vh - 4rem);height:calc(100svh - 4rem);align-self:start}
 .d3-buehne canvas{display:block;width:100%;height:100%}
@@ -539,7 +563,7 @@ button.knopf{cursor:pointer}
   <a class="marke" href="#oben">BORCK BÖTTCHER LEGAL<span>Bauversicherungsrecht</span></a>
   <nav aria-label="Seitenbereiche"><a href="#pruefung">Das Angebot</a>
     <a href="#team">Die Anwälte</a>
-    <a href="#bau">Beispielfälle</a>
+    <a href="#praxis">Aus der Praxis</a>
     <a href="#akten">Weitere Beispiele</a>
     <a href="#fragen">Häufige Fragen</a>
     <button class="film-start" id="film-start" type="button" aria-label="Seite abspielen"><span class="lang">▶ Abspielen</span><span class="kurz" aria-hidden="true">▶</span></button>
@@ -569,7 +593,7 @@ button.knopf{cursor:pointer}
     <p class="unter">Ihr Versicherer will einen Bauschaden nicht bezahlen, weil ein Ausführungsmangel die Ursache war. Für die mangelhafte Stelle ist das meist richtig. Für den Estrich, die Wände und die Leitungen, die dadurch nass geworden sind, kann trotzdem Versicherungsschutz bestehen. Wir prüfen Ihren Bauvertrag und Ihre Police zusammen und sagen Ihnen, welche Schäden Sie noch geltend machen können.</p>
     <div class="knoepfe">
       <a class="knopf" href="#kontakt">Ablehnung prüfen lassen</a>
-      <a class="knopf zweit" href="#bau">Beispielfälle ansehen ↓</a>
+      <a class="knopf zweit" href="#praxis">Beispielfälle ansehen ↓</a>
     </div>
     <p class="fuerwen">Für den Anfang genügt ein Foto des Ablehnungsschreibens.</p>
     <p class="fuerwen"><b>Für</b> Bauunternehmen und Handwerk, Bauherren und Bauträger, Architekten und Ingenieure, Versicherer und Makler.</p>
@@ -635,10 +659,19 @@ button.knopf{cursor:pointer}
 </section>
 
 <!-- ===== Erster Fall: Terrassentür (3D) ===== -->
+<div class="praxis" id="praxis">
+  <h2><span>Bauversicherungsrecht:</span> Wie sieht die Praxis aus?</h2>
+  <p>Zwei Fälle vom Bau: Der erste ist aus dem echten Leben, den zweiten haben wir nachgestellt.</p>
+</div>
 <div class="d3-titel" id="bau">
-  <h2>Erster Fall: die Terrassentür</h2>
-  <p>Unter einer Terrassentür fehlt die Dichtung. Sie einzubauen kostet rund 2.000 Euro. Nach einem verregneten Wochenende liegt der Schaden in der Wohnung bei rund 100.000 Euro.</p>
-  <p>Muss die Türenfirma das alles selbst bezahlen?</p>
+  <p class="fall-nr"><b>Fall 1</b> Aus dem echten Leben</p>
+  <h3>Die Terrassentür</h3>
+  <ol class="skizze">
+    <li><svg viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="sk-b" d="M0 130H136V150H0zM150 144H320V172H150zM134 0H154V18H134z"/><path class="sk-d" d="M150 128H320V144H150z"/><path class="sk-b" d="M150 110H320V128H150z"/><path class="sk-l" d="M0 130H136V150H0M320 144H150V172H320M150 128H320M150 144V110H320M134 0V18H154V0"/><circle cx="172" cy="120" r="3.5" class="sk-p"/><circle cx="172" cy="120" r="3.5" class="sk-l"/><circle cx="196" cy="120" r="3.5" class="sk-p"/><circle cx="196" cy="120" r="3.5" class="sk-l"/><circle cx="220" cy="120" r="3.5" class="sk-p"/><circle cx="220" cy="120" r="3.5" class="sk-l"/><circle cx="244" cy="120" r="3.5" class="sk-p"/><circle cx="244" cy="120" r="3.5" class="sk-l"/><circle cx="268" cy="120" r="3.5" class="sk-p"/><circle cx="268" cy="120" r="3.5" class="sk-l"/><circle cx="292" cy="120" r="3.5" class="sk-p"/><circle cx="292" cy="120" r="3.5" class="sk-l"/><circle cx="316" cy="120" r="3.5" class="sk-p"/><circle cx="316" cy="120" r="3.5" class="sk-l"/><path class="sk-t" d="M138 18H150V104H138z"/><path class="sk-l" d="M22 130V66M6 66H38M22 66V130"/><path class="sk-r" d="M136 104H152V130H136z"/><path class="sk-s" d="M144 117m-30 0a30 30 0 1 0 60 0a30 30 0 1 0-60 0"/></svg><div><h4>Der Fehler</h4><p>Unter der Terrassentür fehlt die Dichtung.</p><p class="summe rot">rund 2.000 €</p></div></li>
+    <li><svg viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="sk-b" d="M0 130H136V150H0zM150 144H320V172H150zM134 0H154V18H134z"/><path class="sk-d" d="M150 128H320V144H150z"/><path class="sk-b" d="M150 110H320V128H150z"/><path class="sk-l" d="M0 130H136V150H0M320 144H150V172H320M150 128H320M150 144V110H320M134 0V18H154V0"/><circle cx="172" cy="120" r="3.5" class="sk-p"/><circle cx="172" cy="120" r="3.5" class="sk-l"/><circle cx="196" cy="120" r="3.5" class="sk-p"/><circle cx="196" cy="120" r="3.5" class="sk-l"/><circle cx="220" cy="120" r="3.5" class="sk-p"/><circle cx="220" cy="120" r="3.5" class="sk-l"/><circle cx="244" cy="120" r="3.5" class="sk-p"/><circle cx="244" cy="120" r="3.5" class="sk-l"/><circle cx="268" cy="120" r="3.5" class="sk-p"/><circle cx="268" cy="120" r="3.5" class="sk-l"/><circle cx="292" cy="120" r="3.5" class="sk-p"/><circle cx="292" cy="120" r="3.5" class="sk-l"/><circle cx="316" cy="120" r="3.5" class="sk-p"/><circle cx="316" cy="120" r="3.5" class="sk-l"/><path class="sk-t" d="M138 18H150V104H138z"/><path class="sk-l" d="M22 130V66M6 66H38M22 66V130"/><path class="sk-w" d="M0 117H137V130H0z"/><path class="sk-g" d="M14 12l-4 13M48 8l-4 13M82 14l-4 13M114 6l-4 13M30 40l-4 13M64 36l-4 13M98 42l-4 13M124 34l-4 13M50 66l-4 13M82 68l-4 13M112 64l-4 13M66 92l-4 13M98 94l-4 13M14 92l-4 13"/></svg><div><h4>Das Wochenende</h4><p>Es regnet. Auf dem Balkon sammelt sich das Wasser.</p></div></li>
+    <li><svg viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="sk-b" d="M0 130H136V150H0zM150 144H320V172H150zM134 0H154V18H134z"/><path class="sk-o" d="M150 128H320V144H150z"/><path class="sk-o" d="M150 110H320V128H150z"/><path class="sk-l" d="M0 130H136V150H0M320 144H150V172H320M150 128H320M150 144V110H320M134 0V18H154V0"/><circle cx="172" cy="120" r="3.5" class="sk-p"/><circle cx="172" cy="120" r="3.5" class="sk-l"/><circle cx="196" cy="120" r="3.5" class="sk-p"/><circle cx="196" cy="120" r="3.5" class="sk-l"/><circle cx="220" cy="120" r="3.5" class="sk-p"/><circle cx="220" cy="120" r="3.5" class="sk-l"/><circle cx="244" cy="120" r="3.5" class="sk-p"/><circle cx="244" cy="120" r="3.5" class="sk-l"/><circle cx="268" cy="120" r="3.5" class="sk-p"/><circle cx="268" cy="120" r="3.5" class="sk-l"/><circle cx="292" cy="120" r="3.5" class="sk-p"/><circle cx="292" cy="120" r="3.5" class="sk-l"/><circle cx="316" cy="120" r="3.5" class="sk-p"/><circle cx="316" cy="120" r="3.5" class="sk-l"/><path class="sk-t" d="M138 18H150V104H138z"/><path class="sk-l" d="M22 130V66M6 66H38M22 66V130"/><path class="sk-w" d="M0 117H150V130H0z"/><path class="sk-w" d="M150 136H320V144H150z"/></svg><div><h4>Der Schaden</h4><p>Estrich und Fußboden&shy;heizung sind nass.</p><p class="summe orange">rund 100.000 €</p></div></li>
+  </ol>
+  <p class="fall-frage">Muss die Türenfirma das alles selbst bezahlen?</p>
   <p class="wegweiser">Der Fall ist vereinfacht und anonymisiert. Damit Sie hineinsehen können, zeigt das Modell die Wohnung ohne Decke und ohne rechte Wand.</p>
   <p class="abkuerzung"><a href="#buerohaus">Weiter zum zweiten Fall</a></p>
 </div>
@@ -668,10 +701,15 @@ button.knopf{cursor:pointer}
 
 <!-- ===== Zweiter Fall: Bürohaus (3D-Einleitung) ===== -->
 <div class="d3-titel" id="buerohaus">
-  <h2>Zweiter Fall: das Bürohaus</h2>
+  <p class="fall-nr"><b>Fall 2</b> Nachgestellt</p>
+  <h3>Das Bürohaus</h3>
   <p>Bei der Terrassentür lassen sich Mangel und Folgeschaden leicht trennen. Auf größeren Baustellen ist das oft schwieriger, weil mehr Firmen beteiligt sind.</p>
-  <p>In unserem zweiten Fall ist ein Bürohaus noch im Bau. Nach einem Starkregen steht im dritten Obergeschoss Wasser. Estrich, Wände und Elektroleitungen sind beschädigt. Der Bauherr meldet den Schaden seiner Bauleistungsversicherung. Sie lehnt ab, weil der Dachdecker einen Fehler gemacht hat.</p>
-  <p>Muss der Bauherr das hinnehmen? Wir zeigen auch diesen Fall von der Planung bis zur Ablehnung und danach, wie wir ihn angehen würden.</p>
+  <ol class="skizze">
+    <li><svg viewBox="0 0 320 190" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><path class="sk-b" d="M40 52H320V68H40zM40 26H56V52H40zM40 68H56V152H40zM40 152H320V170H40zM206 68H216V140H206z"/><path class="sk-b" d="M56 140H320V152H56z"/><path class="sk-l" d="M320 52H56V26H40V170H320M320 68H56V152H320M56 140H320M206 68V140M216 68V140"/><path class="sk-t" d="M66 46H320V52H66z"/><path class="sk-r" d="M52 34H58V46H72V52H52z"/><path class="sk-s" d="M60 45m-30 0a30 30 0 1 0 60 0a30 30 0 1 0-60 0"/></svg><div><h4>Der Fehler</h4><p>Eine Ecke am Dach ist undicht.</p></div></li>
+    <li><svg viewBox="0 0 320 190" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><path class="sk-b" d="M40 52H320V68H40zM40 26H56V52H40zM40 68H56V152H40zM40 152H320V170H40zM206 68H216V140H206z"/><path class="sk-o" d="M56 140H320V152H56z"/><path class="sk-l" d="M320 52H56V26H40V170H320M320 68H56V152H320M56 140H320M206 68V140M216 68V140"/><path class="sk-t" d="M66 46H320V52H66z"/><path class="sk-o" d="M206 122H216V140H206z"/><path class="sk-w" d="M62 36H320V46H62zM57 52H61V132H57z"/><path class="sk-w" d="M56 132H206V140H56zM216 132H320V140H216z"/><path class="sk-g" d="M80 10l-4 13M120 6l-4 13M160 12l-4 13M200 6l-4 13M240 12l-4 13M280 8l-4 13M310 14l-4 13"/></svg><div><h4>Der Schaden</h4><p>Nach einem Starkregen steht Wasser im dritten Obergeschoss. Estrich, Wände und Elektroleitungen sind beschädigt.</p></div></li>
+    <li><svg viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="sk-p" d="M94 14H226V190H94z"/><path class="sk-l" d="M94 190V14H226V190"/><path class="sk-z" d="M110 36H160M110 60H208M110 74H208M110 88H190M110 146H208M110 160H208M110 174H180"/><g transform="rotate(-9 160 116)"><path class="sk-p" d="M84 97H236V135H84z"/><path class="sk-s" d="M84 97H236V135H84z"/><text class="sk-st" x="160" y="124" text-anchor="middle">ABGELEHNT</text></g></svg><div><h4>Die Antwort</h4><p>Die Bauleistungs&shy;versicherung lehnt ab, weil der Dachdecker einen Fehler gemacht hat.</p></div></li>
+  </ol>
+  <p class="fall-frage">Muss der Bauherr das hinnehmen?</p>
   <p class="wegweiser">Zuerst sehen Sie, wie das Geschoss gebaut wurde und wo das Wasser eindrang. Danach folgt die Bauakte. Der Fall ist erfunden, das Modell vereinfacht.</p>
   <p class="abkuerzung"><a href="#akten">Zweiten Fall überspringen</a></p>
 </div>
@@ -1688,6 +1726,7 @@ catch(e){$('#d3-ersatz').hidden=false;console.error(e)}
     var te=document.getElementById('team');
     if(te){if(innerWidth<=760){l.push({y:absY(te),t:lesezeit(te.querySelector('.einl'))});q('.person').forEach(function(p){l.push({y:absY(p)-80,t:lesezeit(p)})})}else etappen(te)}
     // Beide Fälle nacheinander: Einleitung, dann die 3D-Schritte
+    var px=document.getElementById('praxis');if(px)l.push({y:absY(px),t:lesezeit(px)});
     [['bau','tt-fall'],['buerohaus','bh-fall']].forEach(function(f){
       var t=document.getElementById(f[0]);if(t)etappen(t,30000);
       q('#'+f[1]+' .d3-schritt').forEach(function(el){var hh=el.offsetHeight;l.push({y:absY(el)-(ih*.6-hh*(schmal()?.75:.85)),t:lesezeit(el.querySelector('.d3-karte')||el)})});
