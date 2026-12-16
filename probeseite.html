@@ -73,7 +73,7 @@ h1,h2,h3{font-family:var(--f-plan);font-weight:350;letter-spacing:-.01em;line-he
 .knopf:hover{transform:translateY(-2px)}
 .knopf.zweit{background:transparent;color:var(--tinte)}
 .pm{display:inline-block;font:600 .62rem/1 var(--f-plan);padding:.28em .45em;margin:0 .2em;border:1.2px solid var(--rot);color:var(--rot);border-radius:2px;vertical-align:.25em;letter-spacing:.02em;cursor:help;background:transparent}
-.hinweis-erfunden{font:italic .88rem/1.4 var(--f-text);color:var(--text-leise)}
+.hinweis-klein{font:italic .88rem/1.4 var(--f-text);color:var(--text-leise)}
 
 /* Probehinweis */
 .probe{background:var(--tinte);color:var(--papier);font:400 .82rem/1.4 var(--f-plan);padding:.55em 1rem;text-align:center}
@@ -661,7 +661,7 @@ button.knopf{cursor:pointer}
 <!-- ===== Erster Fall: Terrassentür (3D) ===== -->
 <div class="praxis" id="praxis">
   <h2><span>Bauversicherungsrecht:</span> Wie sieht die Praxis aus?</h2>
-  <p>Zwei Fälle vom Bau: Der erste ist aus dem echten Leben, den zweiten haben wir nachgestellt.</p>
+  <p>Zwei typische Fälle vom Bau. Beide zeigen, worüber Bauherren, Firmen und Versicherer streiten.</p>
 </div>
 <div class="d3-titel" id="bau">
   <p class="fall-nr"><b>Fall 1</b> Aus dem echten Leben</p>
@@ -701,7 +701,7 @@ button.knopf{cursor:pointer}
 
 <!-- ===== Zweiter Fall: Bürohaus (3D-Einleitung) ===== -->
 <div class="d3-titel" id="buerohaus">
-  <p class="fall-nr"><b>Fall 2</b> Nachgestellt</p>
+  <p class="fall-nr"><b>Fall 2</b> Typisch am Bau</p>
   <h3>Das Bürohaus</h3>
   <p>Bei der Terrassentür lassen sich Mangel und Folgeschaden leicht trennen. Auf größeren Baustellen ist das oft schwieriger, weil mehr Firmen beteiligt sind.</p>
   <ol class="skizze">
@@ -710,7 +710,7 @@ button.knopf{cursor:pointer}
     <li><svg viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="sk-p" d="M94 14H226V190H94z"/><path class="sk-l" d="M94 190V14H226V190"/><path class="sk-z" d="M110 36H160M110 60H208M110 74H208M110 88H190M110 146H208M110 160H208M110 174H180"/><g transform="rotate(-9 160 116)"><path class="sk-p" d="M84 97H236V135H84z"/><path class="sk-s" d="M84 97H236V135H84z"/><text class="sk-st" x="160" y="124" text-anchor="middle">ABGELEHNT</text></g></svg><div><h4>Die Antwort</h4><p>Die Bauleistungs&shy;versicherung lehnt ab, weil der Dachdecker einen Fehler gemacht hat.</p></div></li>
   </ol>
   <p class="fall-frage">Muss der Bauherr das hinnehmen?</p>
-  <p class="wegweiser">Zuerst sehen Sie, wie das Geschoss gebaut wurde und wo das Wasser eindrang. Danach folgt die Bauakte. Der Fall ist erfunden, das Modell vereinfacht.</p>
+  <p class="wegweiser">Zuerst sehen Sie, wie das Geschoss gebaut wurde und wo das Wasser eindrang. Danach folgt die Bauakte. Das Modell ist vereinfacht.</p>
   <p class="abkuerzung"><a href="#akten">Zweiten Fall überspringen</a></p>
 </div>
 <section class="d3-bau" id="bh-fall" aria-label="3D-Zeichnung vom Rohbau bis zum Schaden">
@@ -735,7 +735,7 @@ button.knopf{cursor:pointer}
 <div class="akte-titel" id="akte">
   <h2>Die Bauakte zum Fall: Bürohaus Gartenstraße</h2>
   <p>An den Unterlagen sehen Sie, wie aus einem Ausführungsfehler ein Versicherungsfall wird. Beteiligt sind der Bauherr, sein Generalunternehmer, der Dachdecker, die Ausbaufirmen und der Versicherer.</p>
-  <p class="hinweis-erfunden">Namen, Orte, Daten und Zahlen sind erfunden.</p>
+  <p class="hinweis-klein">Echte Mandatsunterlagen sind vertraulich. Die Unterlagen auf dieser Seite haben wir deshalb selbst erstellt.</p>
 </div>
 
 <div class="akte">
@@ -826,7 +826,6 @@ button.knopf{cursor:pointer}
         </ol>
         <p>Versicherer beauftragen uns mit denselben Fragen. Für sie prüfen wir, ob ein Ausschluss greift und von wem sie ihr Geld zurückverlangen können.</p>
         <p><a class="knopf" href="#kontakt">Ablehnung prüfen lassen</a></p>
-        <p class="hinweis-erfunden">Namen, Orte, Daten und Zahlen sind erfunden.</p>
       </div>
     </section>
   </div>
@@ -981,7 +980,6 @@ button.knopf{cursor:pointer}
             <tr><th>Entwässerung</th><td>Dachablauf DN 100, Notüberlauf durch Attika</td></tr>
             <tr><th>Freigabe</th><td>Bauleitung GU</td></tr>
           </table>
-          <p class="fussnote">Unterlage erfunden.</p>
         </div>
 
         <div class="blatt" data-s="2" style="--dreh:-1deg">
@@ -991,7 +989,7 @@ button.knopf{cursor:pointer}
             <tr><td>Di 08.04.</td><td>bedeckt, 6 °C</td><td class="hand">Abdichtung Attika Achse C–F hochgeführt, Ecke D/2 ausgebildet</td><td>–</td></tr>
             <tr><td>Mi 09.04.</td><td>Regen ab 13 Uhr</td><td class="hand">Achse A–C, Arbeiten 13 Uhr eingestellt</td><td class="hand">Notüberlauf: Formteil fehlt, nachbestellt</td></tr>
           </table>
-          <p class="fussnote">Kräfte: 1 Vorarbeiter, 2 Gesellen. Unterlage erfunden.</p>
+          <p class="fussnote">Kräfte: 1 Vorarbeiter, 2 Gesellen.</p>
         </div>
 
         <figure class="blatt foto-rahmen" data-s="2" data-auch="8" style="--dreh:3deg;margin:0;width:78%">
@@ -1016,7 +1014,6 @@ button.knopf{cursor:pointer}
           <p class="hand">15.04. – 3. OG: Estrich eingebaut (Zementestrich, 65 mm).</p>
           <p class="hand">22.04. – 3. OG: Trockenbauwände gestellt, beplankt.</p>
           <p class="hand">29.04. – 3. OG: Elektro-Rohinstallation abgeschlossen. Dach: Restarbeiten <mark class="immer">Notüberlauf offen</mark>.</p>
-          <p class="fussnote">Unterlage erfunden.</p>
         </div>
 
         <div class="blatt" data-s="4" style="--dreh:1deg">
@@ -1034,24 +1031,22 @@ button.knopf{cursor:pointer}
             <g font-family="Bahnschrift,Arial" font-size="7.5" fill="#555"><text x="28" y="137">20:00</text><text x="116" y="137">22:00</text><text x="204" y="137">00:00</text><text x="270" y="137">01:30</text></g>
             <text x="160" y="24" font-family="Bahnschrift,Arial" font-size="9" fill="#C2231B">Starkregen: 19 l/m² in 30 min</text>
           </svg>
-          <p class="fussnote">Summe 22–1 Uhr: 38 l/m². Unterlage erfunden.</p>
+          <p class="fussnote">Summe 22–1 Uhr: 38 l/m².</p>
         </div>
 
         <div class="blatt" data-s="5" style="--dreh:-1deg">
           <h4>Bautagebuch Generalunternehmer <small>05.05.</small></h4>
           <p class="hand">06:40 – 3. OG Achse D: <mark data-p="gu">stehendes Wasser ca. 1 cm</mark>, <mark data-p="ag">Estrich durchfeuchtet, GK-Wände unten nass bis ca. 30 cm, Leerrohre/Dosen nass</mark>. Fotos 0412–0437. <mark data-p="bh vr">Bauherr und Versicherer telefonisch informiert</mark>, <mark data-p="dd">Trocknungsfirma beauftragt</mark>.</p>
-          <p class="fussnote">Unterlage erfunden.</p>
         </div>
 
         <div class="blatt brief" data-s="6" style="--dreh:-2deg">
           <h4>Mängelanzeige <small>GU an Dachdecker</small></h4>
           <p>… zeigen wir Ihnen den <mark data-p="gu bh">Mangel an der Attikaabdichtung Achse D/2</mark> an und fordern Sie zur Beseitigung bis zum 23.05. auf. Wegen der Folgeschäden im 3. OG <mark data-p="gu ag">behalten wir uns Schadensersatz vor</mark>.</p>
-          <p class="fussnote">Ausschnitt, Unterlage erfunden.</p>
+          <p class="fussnote">Ausschnitt</p>
         </div>
         <div class="blatt brief" data-s="6" style="--dreh:1.5deg">
           <h4>Antwort Dachdecker <small>Ausschnitt</small></h4>
           <p>… Der Wassereintritt beruht auf dem <mark data-p="dd">verstopften Dachablauf</mark>. Die Baustellenreinigung oblag nicht uns. Zudem war die <mark data-p="dd ag">Anschlussausbildung an der Ecke so nicht im Detail dargestellt</mark>.</p>
-          <p class="fussnote">Unterlage erfunden.</p>
         </div>
         <div class="blatt" data-s="6" style="--dreh:-.5deg">
           <h4>Schadenmeldung <small>Bauleistungsversicherung</small></h4>
@@ -1061,13 +1056,12 @@ button.knopf{cursor:pointer}
             <div>Hergang</div><div><mark data-p="bh vr">Wassereintritt nach Starkregen über Attika</mark></div>
             <div>Betroffen</div><div><mark data-p="ag">Estrich, Trockenbau, Elektro</mark></div>
           </div>
-          <p class="fussnote">Unterlage erfunden.</p>
         </div>
 
         <div class="blatt brief" data-s="7" style="--dreh:.8deg">
           <h4>Versicherer <small>Ihr Schaden vom 02./03.05.</small></h4>
           <p>… hat unser Sachverständiger festgestellt, dass der Wassereintritt auf eine <mark data-p="vr dd">nicht fachgerechte Ausführung der Attikaabdichtung</mark> zurückzuführen ist. <mark data-p="vr bh">Mängel der versicherten Lieferungen und Leistungen sind nach den vereinbarten Bedingungen nicht versichert.</mark> Wir bedauern, Ihnen <mark data-p="bh gu ag">keine Entschädigung</mark> leisten zu können.</p>
-          <p class="fussnote">Ausschnitt, Unterlage erfunden.</p>
+          <p class="fussnote">Ausschnitt</p>
         </div>
 
         <div class="blatt" data-s="8" style="--dreh:-.6deg">
@@ -1104,13 +1098,13 @@ button.knopf{cursor:pointer}
       <p>Beantworten Sie die vier Fragen. Hier steht dann, welche Versicherungen in Betracht kommen und was Sie als Nächstes tun sollten.</p>
     </div>
   </div>
-  <p class="hinweis-erfunden">Der Test ersetzt keine Prüfung. Ob ein Schaden versichert ist, entscheiden die Bedingungen Ihres Vertrags. <span class="pm" title="Herr Borck bestätigt: Aussagen im Schnelltest">BO</span> <span class="pm" title="Herr Böttcher prüft: Aussagen für Planer">BÖ</span></p>
+  <p class="hinweis-klein">Der Test ersetzt keine Prüfung. Ob ein Schaden versichert ist, entscheiden die Bedingungen Ihres Vertrags. <span class="pm" title="Herr Borck bestätigt: Aussagen im Schnelltest">BO</span> <span class="pm" title="Herr Böttcher prüft: Aussagen für Planer">BÖ</span></p>
 </section>
 
 <!-- ===== Weitere Akten ===== -->
 <section class="abschnitt" id="akten">
   <h2>Drei weitere Beispiele</h2>
-  <p class="einl">Diese Fälle sind erfunden.</p>
+  <p class="einl">So oder ähnlich kommt es auf Baustellen immer wieder vor.</p>
   <div class="akten">
     <article class="akte-k">
       <h3>Die Decke</h3>
