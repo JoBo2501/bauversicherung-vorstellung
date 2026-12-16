@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Bauversicherungsrecht: Ablehnung der Versicherung prüfen lassen</title>
 <meta name="description" content="Die Versicherung lehnt einen Bauschaden wegen eines Mangels ab. Zwei Fachanwälte prüfen Bauvertrag und Police und sagen Ihnen, welche Schäden trotzdem versichert sein können.">
-<meta name="claude:search" content="Probeseite einer Landingpage zum Bauversicherungsrecht. Ein erfundener Baufall wird beim Scrollen als Bauakte erzählt, mit gezeichneten Plänen, Bautagebüchern und Schreiben im Rohbau-Stil: Betongrau, Schwarz und Signalgelb. Dazu Deckungsprüfung zum Festpreis, die beiden Anwälte, drei weitere Beispiele, Leistungen, häufige Fragen und Kontakt. Entwurf zur internen Abstimmung.">
+<meta name="claude:search" content="Probeseite einer Landingpage zum Bauversicherungsrecht. Zwei Baufälle werden beim Scrollen in 3D erzählt, der zweite zusätzlich als Bauakte, mit gezeichneten Plänen, Bautagebüchern und Schreiben im Rohbau-Stil: Betongrau, Schwarz und Signalgelb. Dazu Deckungsprüfung zum Festpreis, die beiden Anwälte, drei weitere Beispiele, Leistungen, häufige Fragen und Kontakt. Entwurf zur internen Abstimmung.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -469,6 +469,15 @@ footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
  .d3-etikett{font-size:.85rem}
 }
 
+/* Erster Fall: Kostenvergleich im Maßstab 2 : 100 */
+.tt-kosten{position:absolute;left:0;bottom:clamp(1rem,5vh,3rem);width:min(34rem,92%);background:var(--papier);border:1.5px solid var(--tinte);padding:.8rem 1rem 1rem;opacity:0;pointer-events:none;font:600 1rem/1.2 var(--f-plan);color:var(--tinte)}
+.tt-kosten p{display:flex;justify-content:space-between;gap:1rem;margin:0 0 .3rem}
+.tt-kosten i{display:block;height:1.1rem;transform-origin:left}
+.tt-kosten .tt-m{width:2%;background:var(--d3-rot);margin-bottom:.8rem}
+.tt-kosten .tt-f{width:100%;background:var(--d3-orange)}
+.d3-etikett.tt-unten{transform:translate(-62%,45%)}
+@media(max-width:800px){.tt-kosten{left:1rem;right:1rem;width:auto;bottom:auto;top:.6rem;padding:.5rem .7rem .6rem;font-size:.9rem}.tt-kosten i{height:.7rem}.tt-kosten .tt-m{margin-bottom:.4rem}}
+
 /* ===== Film: Seite läuft von selbst ===== */
 .film-start{border:1.5px solid var(--tinte);background:var(--gelb,#FFC800);color:#161718;font:600 .85rem/1 var(--f-plan);padding:.55em .8em;border-radius:3px;cursor:pointer;white-space:nowrap}
 .film-start .kurz{display:none}
@@ -530,7 +539,7 @@ button.knopf{cursor:pointer}
   <a class="marke" href="#oben">BORCK BÖTTCHER LEGAL<span>Bauversicherungsrecht</span></a>
   <nav aria-label="Seitenbereiche"><a href="#pruefung">Das Angebot</a>
     <a href="#team">Die Anwälte</a>
-    <a href="#bau">Beispielfall</a>
+    <a href="#bau">Beispielfälle</a>
     <a href="#akten">Weitere Beispiele</a>
     <a href="#fragen">Häufige Fragen</a>
     <button class="film-start" id="film-start" type="button" aria-label="Seite abspielen"><span class="lang">▶ Abspielen</span><span class="kurz" aria-hidden="true">▶</span></button>
@@ -560,7 +569,7 @@ button.knopf{cursor:pointer}
     <p class="unter">Ihr Versicherer will einen Bauschaden nicht bezahlen, weil ein Ausführungsmangel die Ursache war. Für die mangelhafte Stelle ist das meist richtig. Für den Estrich, die Wände und die Leitungen, die dadurch nass geworden sind, kann trotzdem Versicherungsschutz bestehen. Wir prüfen Ihren Bauvertrag und Ihre Police zusammen und sagen Ihnen, welche Schäden Sie noch geltend machen können.</p>
     <div class="knoepfe">
       <a class="knopf" href="#kontakt">Ablehnung prüfen lassen</a>
-      <a class="knopf zweit" href="#bau">Beispielfall ansehen ↓</a>
+      <a class="knopf zweit" href="#bau">Beispielfälle ansehen ↓</a>
     </div>
     <p class="fuerwen">Für den Anfang genügt ein Foto des Ablehnungsschreibens.</p>
     <p class="fuerwen"><b>Für</b> Bauunternehmen und Handwerk, Bauherren und Bauträger, Architekten und Ingenieure, Versicherer und Makler.</p>
@@ -625,15 +634,48 @@ button.knopf{cursor:pointer}
   </div>
 </section>
 
-<!-- ===== 3D-Einleitung ===== -->
+<!-- ===== Erster Fall: Terrassentür (3D) ===== -->
 <div class="d3-titel" id="bau">
-  <h2>Ein Beispielfall: Wasser im Neubau, und der Versicherer lehnt ab</h2>
-  <p>Ein Bürohaus ist noch im Bau. Nach einem Starkregen steht im dritten Obergeschoss Wasser. Estrich, Wände und Elektroleitungen sind beschädigt. Der Bauherr meldet den Schaden seiner Bauleistungsversicherung. Sie lehnt ab, weil der Dachdecker einen Fehler gemacht hat.</p>
-  <p>Muss der Bauherr das hinnehmen? Wir zeigen den Fall von der Planung bis zur Ablehnung und danach, wie wir ihn angehen würden.</p>
-  <p class="wegweiser">Zuerst sehen Sie, wie das Geschoss gebaut wurde und wo das Wasser eindrang. Danach folgt die Bauakte. Der Fall ist erfunden, das Modell vereinfacht.</p>
-  <p class="abkuerzung"><a href="#akten">Beispielfall überspringen</a></p>
+  <h2>Erster Fall: die Terrassentür</h2>
+  <p>Unter einer Terrassentür fehlt die Dichtung. Sie einzubauen kostet rund 2.000 Euro. Nach einem verregneten Wochenende liegt der Schaden in der Wohnung bei rund 100.000 Euro.</p>
+  <p>Muss die Türenfirma das alles selbst bezahlen?</p>
+  <p class="wegweiser">Der Fall ist vereinfacht und anonymisiert. Damit Sie hineinsehen können, zeigt das Modell die Wohnung ohne Decke und ohne rechte Wand.</p>
+  <p class="abkuerzung"><a href="#buerohaus">Weiter zum zweiten Fall</a></p>
 </div>
-<section class="d3-bau" aria-label="3D-Zeichnung vom Rohbau bis zum Schaden">
+<section class="d3-bau" id="tt-fall" aria-label="3D-Zeichnung: von der fehlenden Dichtung zum Wasserschaden">
+  <div class="d3-buehne" id="tt-buehne">
+    <canvas id="tt-bild" role="img" aria-label="3D-Zeichnung: eine Wohnung im Neubau mit Fußbodenheizung und Estrich, davor ein Balkon. Unter der Terrassentür fehlt die Dichtung, Regenwasser läuft vom Balkon durch den Spalt in die Wohnung."></canvas>
+    <div class="d3-etikett" id="tt-etikett">Dichtung fehlt<small>der Mangel</small></div>
+    <div class="d3-etikett d3-or" id="tt-etikett2">Estrich und Heizung<small>der Folgeschaden</small></div>
+    <div class="tt-kosten" id="tt-kosten">
+      <p><span>Mangel</span><b>rund 2.000 €</b></p><i class="tt-m"></i>
+      <p><span>Folgeschaden</span><b>rund 100.000 €</b></p><i class="tt-f"></i>
+    </div>
+    <p class="d3-ersatz" id="tt-ersatz" hidden>Die 3D-Zeichnung konnte in diesem Browser nicht geladen werden.</p>
+  </div>
+  <div class="d3-schritte">
+    <div class="d3-schritt"><div class="d3-karte"><div class="d3-nr">Schritt 1 von 7</div><h3>Die Wohnung</h3><p>Im Neubau ist die Fußbodenheizung verlegt, darüber liegt der Estrich. Beides ist in Ordnung.</p></div></div>
+    <div class="d3-schritt"><div class="d3-karte"><div class="d3-nr">Schritt 2 von 7</div><h3>Der Balkon</h3><p>Vor der Fassade steht schon der Balkon. Noch fehlt ihm das Gefälle, das Regenwasser vom Haus wegleitet. <span class="pm" title="Herr Böttcher prüft: Balkon, Gefälle">BÖ</span></p></div></div>
+    <div class="d3-schritt"><div class="d3-karte"><div class="d3-nr">Schritt 3 von 7</div><h3>Die Terrassentür</h3><p>Eine Fachfirma setzt die Tür in die Fassade ein. Sie führt auf den Balkon.</p></div></div>
+    <div class="d3-schritt"><div class="d3-karte"><div class="d3-nr">Schritt 4 von 7</div><h3>Freitagabend</h3><p>Die Firma macht Feierabend. Unter der Tür fehlt noch die Dichtung, und niemand bemerkt es. <span class="pm" title="Herr Böttcher prüft: Einbau und Dichtung unter der Tür">BÖ</span></p></div></div>
+    <div class="d3-schritt"><div class="d3-karte"><div class="d3-nr">Schritt 5 von 7</div><h3>Das Wochenende</h3><p>Es regnet. Das Wasser sammelt sich auf dem Balkon und läuft zur Fassade.</p></div></div>
+    <div class="d3-schritt"><div class="d3-karte"><div class="d3-nr">Schritt 6 von 7</div><h3>Unter der Tür hindurch</h3><p>Durch den Spalt läuft das Wasser in die Wohnung. Es dringt in den Estrich und in die Fußbodenheizung darunter.</p></div></div>
+    <div class="d3-schritt"><div class="d3-karte"><div class="d3-nr">Schritt 7 von 7</div><h3>Mangel und Folgeschaden</h3><p><span class="d3-rot">Rot</span> ist der Mangel, also die fehlende Dichtung. <span class="d3-o">Orange</span> sind die mangelfreien Arbeiten, die das Wasser beschädigt hat: Estrich und Fußbodenheizung.</p></div></div>
+    <div class="d3-schritt"><div class="d3-karte"><div class="d3-nr">Das Ergebnis</div><h3>Wer bezahlt was?</h3><p>Die Dichtung muss die Türenfirma auf eigene Kosten einbauen. Für Estrich und Heizung kommt ihre Betriebshaftpflicht in Betracht, denn diese Arbeiten anderer Firmen waren in Ordnung. Die Bauleistungsversicherung hilft bei Regen oft nicht, weil sie Schäden durch normales Wetter meist ausschließt. <span class="pm" title="Herr Borck bestätigt: Betriebshaftpflicht, Bauleistungsversicherung">BO</span></p></div></div>
+    <div class="d3-schritt"><div class="d3-karte"><div class="d3-nr">Unsere Aufgabe</div><h3>Was wir in diesem Fall tun</h3><p>Vertreten wir die Türenfirma, trennen wir die Kosten für den Mangel von denen für den Folgeschaden. Für den Folgeschaden verlangen wir Versicherungsschutz von ihrer Betriebshaftpflicht. Außerdem klären wir, wer für das fehlende Gefälle verantwortlich war und sich am Schaden beteiligen muss. <span class="pm" title="Herr Böttcher prüft: Mithaftung wegen des Gefälles">BÖ</span></p></div></div>
+  </div>
+</section>
+
+<!-- ===== Zweiter Fall: Bürohaus (3D-Einleitung) ===== -->
+<div class="d3-titel" id="buerohaus">
+  <h2>Zweiter Fall: das Bürohaus</h2>
+  <p>Bei der Terrassentür lassen sich Mangel und Folgeschaden leicht trennen. Auf größeren Baustellen ist das oft schwieriger, weil mehr Firmen beteiligt sind.</p>
+  <p>In unserem zweiten Fall ist ein Bürohaus noch im Bau. Nach einem Starkregen steht im dritten Obergeschoss Wasser. Estrich, Wände und Elektroleitungen sind beschädigt. Der Bauherr meldet den Schaden seiner Bauleistungsversicherung. Sie lehnt ab, weil der Dachdecker einen Fehler gemacht hat.</p>
+  <p>Muss der Bauherr das hinnehmen? Wir zeigen auch diesen Fall von der Planung bis zur Ablehnung und danach, wie wir ihn angehen würden.</p>
+  <p class="wegweiser">Zuerst sehen Sie, wie das Geschoss gebaut wurde und wo das Wasser eindrang. Danach folgt die Bauakte. Der Fall ist erfunden, das Modell vereinfacht.</p>
+  <p class="abkuerzung"><a href="#akten">Zweiten Fall überspringen</a></p>
+</div>
+<section class="d3-bau" id="bh-fall" aria-label="3D-Zeichnung vom Rohbau bis zum Schaden">
   <div class="d3-buehne" id="d3-buehne">
     <canvas id="d3-bild" aria-label="3D-Zeichnung: ein Geschoss entsteht von der Schalung bis zum Flachdach; an der Attika ist eine Ecke undicht, und im Geschoss darunter breitet sich der Wasserschaden aus."></canvas>
     <div class="d3-etikett" id="d3-etikett">6 cm statt 15 cm<small>Formteil Notüberlauf fehlt</small></div>
@@ -1030,7 +1072,7 @@ button.knopf{cursor:pointer}
 <!-- ===== Weitere Akten ===== -->
 <section class="abschnitt" id="akten">
   <h2>Drei weitere Beispiele</h2>
-  <p class="einl">Auch diese Fälle sind erfunden.</p>
+  <p class="einl">Diese Fälle sind erfunden.</p>
   <div class="akten">
     <article class="akte-k">
       <h3>Die Decke</h3>
@@ -1233,13 +1275,196 @@ button.knopf{cursor:pointer}
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
+/* Erster Fall: Terrassentür. Gleiche Machart wie die Bürohaus-Szene darunter. Maße in Metern, Spalt unter der Tür überhöht. */
 {
 const $=s=>document.querySelector(s);
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const seg=(s,a,b)=>clamp((s-a)/(b-a));
 const weich=t=>t*t*(3-2*t);
 const ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const cv=$('#d3-bild'),buehne=$('#d3-buehne'),etikett=$('#d3-etikett'),etikett2=$('#d3-etikett2'),schritte=[...document.querySelectorAll('.d3-schritt')];
+const cv=$('#tt-bild'),buehne=$('#tt-buehne'),etikett=$('#tt-etikett'),etikett2=$('#tt-etikett2'),kosten=$('#tt-kosten'),balkenF=$('#tt-kosten .tt-f'),schritte=[...document.querySelectorAll('#tt-fall .d3-schritt')];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue('--d3-'+n).trim();
+
+function start(){
+  const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  R.setPixelRatio(Math.min(devicePixelRatio,2));
+  const S=new THREE.Scene(),K=new THREE.PerspectiveCamera(34,1,.05,200);
+  S.add(new THREE.HemisphereLight(0xffffff,0x9a9a9a,.95));
+  const sonne=new THREE.DirectionalLight(0xffffff,.45);sonne.position.set(9,16,12);S.add(sonne);
+
+  const alle=[],F={};
+  // Quader von x0..x1, y0..y1, z0..z1
+  function teil(x0,x1,y0,y1,z0,z1,key,{kante='tinte',op=1}={}){
+    const g=new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0);g.translate(0,(y1-y0)/2,0);
+    const mm=new THREE.MeshLambertMaterial({transparent:true,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
+    const lm=new THREE.LineBasicMaterial({transparent:true});
+    const grp=new THREE.Group();grp.add(new THREE.Mesh(g,mm));grp.add(new THREE.LineSegments(new THREE.EdgesGeometry(g),lm));
+    const o={grp,mm,lm,key,kante,op,x:(x0+x1)/2,y:y0,z:(z0+z1)/2,tz:z1-z0};
+    grp.position.set(o.x,o.y,o.z);S.add(grp);alle.push(o);return o;
+  }
+  function stell(o,{sy=1,op=1,dy=0,dz=0}={}){
+    o.grp.visible=op>.004&&sy>.004;
+    o.grp.scale.y=Math.max(sy,.001);
+    o.mm.opacity=op*o.op;o.lm.opacity=op;
+    o.mm.depthWrite=o.mm.opacity>.95;
+    o.grp.position.set(o.x,o.y+dy,o.z+dz);
+  }
+  // Fläche, die von einer z-Kante aus wächst (vorn: von +z nach -z)
+  function wachse(o,t,op){
+    o.grp.visible=t>.004&&op>.004;o.grp.scale.z=Math.max(t,.001);
+    o.grp.position.z=o.z+o.tz/2*(1-t);
+    o.mm.opacity=op*o.op;o.lm.opacity=op;o.mm.depthWrite=o.mm.opacity>.95;
+  }
+  function faerben(){
+    for(const k of ['tinte','linie','beton','gelb','daemm','bahn','rot','wasser','orange'])F[k]=new THREE.Color(css(k));
+    for(const o of alle){o.mm.color.copy(F[o.key]);o.lm.color.copy(F[o.kante])}
+    regenM.color.copy(F.wasser);
+  }
+
+  // Geschoss darunter, Decke
+  const bestand=teil(-4,4,-2.6,-.25,-6,0,'beton',{kante:'linie',op:.3});
+  const boden=teil(-4,4,-.25,0,-6,0,'beton');
+  // Wände: hinten, links, Trennwand; rechts ist das Modell aufgeschnitten
+  const innen=[teil(-4,4,0,2.5,-6,-5.8,'beton'),teil(-4,-3.8,0,2.5,-5.8,-.3,'beton'),teil(-1.3,-1.18,.2,2.5,-5.8,-3,'beton')];
+  // Fassade mit Fenster links und Türöffnung rechts
+  const fassade=[
+    teil(-4,-3.2,0,2.5,-.3,0,'beton'),teil(-3.2,-1.4,0,.95,-.3,0,'beton'),teil(-3.2,-1.4,2.2,2.5,-.3,0,'beton'),
+    teil(-1.4,0,0,2.5,-.3,0,'beton'),teil(0,2.8,2.35,2.5,-.3,0,'beton'),teil(2.8,4,0,2.5,-.3,0,'beton')];
+  const schwelle=teil(0,2.8,0,.2,-.3,0,'beton');
+  const fenster=teil(-3.2,-1.4,.95,2.2,-.18,-.12,'linie',{op:.3});
+  // Bodenaufbau: Dämmung, Heizrohre, Estrich (rechts aufgeschnitten)
+  const daemm=teil(-3.8,4,0,.1,-5.8,-.3,'daemm');
+  const rohre=[];
+  for(let i=0;i<9;i++)rohre.push(teil(-3.6,3.85,.1,.135,-5.55+i*.6,-5.515+i*.6,'gelb'));
+  for(let i=0;i<8;i++){const r=i%2===0;rohre.push(teil(r?3.815:-3.6,r?3.85:-3.565,.1,.135,-5.515+i*.6,-4.95+i*.6,'gelb'))}
+  const estrich=teil(-3.8,2.7,.1,.2,-5.8,-.3,'beton');
+  // Vorgesetzter Balkon auf eigenen Stützen
+  const balkon=teil(-.6,3.6,0,.2,.03,2.3,'beton');
+  const stuetzen=[teil(-.5,-.38,-2.6,0,2.08,2.2,'tinte'),teil(3.38,3.5,-2.6,0,2.08,2.2,'tinte')];
+  const gelaender=[teil(-.56,3.56,1.2,1.24,2.22,2.26,'tinte')];
+  for(let i=0;i<=8;i++)gelaender.push(teil(-.56+i*.51,-.53+i*.51,.2,1.2,2.225,2.255,'tinte'));
+  // Terrassentür; darunter bleibt der Spalt offen
+  const rahmen=[teil(0,2.8,.3,.38,-.2,-.1,'bahn'),teil(0,2.8,2.27,2.35,-.2,-.1,'bahn'),teil(0,.08,.38,2.27,-.2,-.1,'bahn'),teil(2.72,2.8,.38,2.27,-.2,-.1,'bahn'),teil(1.36,1.44,.38,2.27,-.2,-.1,'bahn')];
+  const glas=[teil(.08,1.36,.38,2.27,-.16,-.14,'linie',{kante:'linie',op:.28}),teil(1.44,2.72,.38,2.27,-.16,-.14,'linie',{kante:'linie',op:.28})];
+  const dichtung=teil(0,2.8,.2,.3,-.22,-.08,'rot',{kante:'rot',op:.75});
+  // Wasser
+  const wAussen=teil(-.58,3.58,.2,.225,.03,2.28,'wasser',{kante:'wasser',op:.6});
+  const wSpalt=teil(.02,2.78,.2,.235,-.32,.03,'wasser',{kante:'wasser',op:.75});
+  const wInnen=[teil(0,2.7,.2,.225,-3.2,-.3,'wasser',{kante:'wasser',op:.6}),teil(-1.1,2.7,.2,.22,-5.4,-.3,'wasser',{kante:'wasser',op:.45}),teil(2.7,3.95,.1,.16,-4.6,-.3,'wasser',{kante:'wasser',op:.5})];
+  // Regen fällt nur vor der Fassade
+  const N=340,tropfen=[],regenP=new Float32Array(N*6),regenG=new THREE.BufferGeometry();
+  let z=7;const zuf=()=>(z=z*16807%2147483647)/2147483647;
+  for(let i=0;i<N;i++)tropfen.push({x:-5+10*zuf(),z:.15+3.6*zuf(),p:zuf(),v:.9+.4*zuf()});
+  regenG.setAttribute('position',new THREE.BufferAttribute(regenP,3));
+  const regenM=new THREE.LineBasicMaterial({transparent:true}),regen=new THREE.LineSegments(regenG,regenM);
+  regen.frustumCulled=false;S.add(regen);
+
+  faerben();
+  const pos=new THREE.Vector3(),ziel=new THREE.Vector3(),p2=new THREE.Vector3(),z2=new THREE.Vector3(),p3=new THREE.Vector3(),z3=new THREE.Vector3();
+  const punkt=new THREE.Vector3(1.4,.3,0),punkt2=new THREE.Vector3(-1,.2,-4.6);
+  let breite=1,hoehe=1;
+
+  function setze(el,v3,op){
+    if(op>0){const v=v3.clone().project(K),h=el.offsetWidth/2+6;
+      el.style.left=clamp((v.x+1)/2*breite,h,Math.max(h,breite-h))+'px';el.style.top=((1-v.y)/2*hoehe)+'px'}
+    el.style.opacity=op;
+  }
+  function zeichne(s,zeit){
+    const offen=weich(seg(s,5.05,5.5)),schluss=weich(seg(s,6.02,6.4));
+    // 1 Wohnung
+    const wd=weich(seg(s,.02,.4)),dm=weich(seg(s,.35,.55)),es=weich(seg(s,.7,.98));
+    stell(bestand,{});stell(boden,{});stell(schwelle,{sy:wd,op:wd});
+    innen.forEach((o,i)=>stell(o,{sy:wd,op:wd*(i===2?1-.75*offen:1)}));
+    fassade.forEach(o=>stell(o,{sy:wd,op:wd*(1-.8*offen),dy:-o.y*(1-wd)}));
+    stell(fenster,{op:wd*(1-.6*offen)});
+    stell(daemm,{sy:dm,op:dm});
+    rohre.forEach((o,i)=>{stell(o,{op:weich(seg(s,.5+(i%9)*.018,.62+(i%9)*.018))});o.mm.color.copy(F.gelb).lerp(F.orange,schluss)});
+    // Estrich wird von hinten nach vorn eingebracht
+    estrich.grp.visible=es>.004;estrich.grp.scale.z=Math.max(es,.001);estrich.grp.position.z=estrich.z-estrich.tz/2*(1-es);
+    estrich.mm.opacity=1;estrich.mm.depthWrite=true;estrich.lm.opacity=1;
+    estrich.mm.color.copy(F.beton).lerp(F.orange,schluss);
+    daemm.mm.color.copy(F.daemm).lerp(F.orange,.45*schluss);
+    // 2 Balkon
+    const bt=weich(seg(s,1.1,1.5)),bk=weich(seg(s,1.35,1.75)),gl=weich(seg(s,1.65,1.95));
+    stuetzen.forEach(o=>stell(o,{sy:bt,op:bt}));
+    stell(balkon,{op:bk,dz:(1-bk)*1.8});
+    // 3 Tür, 4 Spalt
+    const nah=weich(seg(s,3,3.55)),zurueck=weich(seg(s,4,4.5)),tr=weich(seg(s,2.15,2.75));
+    gelaender.forEach(o=>stell(o,{sy:gl,op:gl*(1-.85*nah*(1-zurueck)),dy:o===gelaender[0]?-(1-gl):0}));
+    rahmen.forEach(o=>stell(o,{op:tr,dz:(1-tr)*1.7}));
+    glas.forEach(o=>stell(o,{op:tr*(1-.5*offen),dz:(1-tr)*1.7}));
+    const rt=weich(seg(s,3.45,3.75));
+    stell(dichtung,{op:rt*(1-.55*seg(s,5,5.2)*(1-schluss))});
+    // 5 Regen, Wasser auf dem Balkon; 6 Wasser in der Wohnung
+    const rg=seg(s,4.1,4.4)*(1-seg(s,5.95,6.2)),ab=1-.95*schluss;
+    wachse(wAussen,weich(seg(s,4.35,4.9)),ab);
+    wachse(wSpalt,weich(seg(s,5.02,5.15)),ab);
+    wachse(wInnen[0],weich(seg(s,5.12,5.5)),ab);
+    wachse(wInnen[1],weich(seg(s,5.35,5.9)),ab);
+    wachse(wInnen[2],weich(seg(s,5.4,5.9)),ab);
+    regen.visible=rg>.004;regenM.opacity=.55*rg;
+    if(regen.visible){
+      tropfen.forEach((t,i)=>{
+        const aufBalkon=t.x>-.6&&t.x<3.6&&t.z<2.3,u=aufBalkon?.22:-2.6,h=5-u,y=5-((t.p+zeit*t.v*.9+s*.6)%1)*h;
+        regenP.set([t.x,y,t.z,t.x,Math.min(5,y+.24),t.z],i*6);
+      });
+      regenG.attributes.position.needsUpdate=true;
+    }
+    // Kamera: Übersicht, Nahaufnahme am Spalt, Blick in die Wohnung
+    const asp=breite/hoehe,halb=Math.min(17,Math.atan(Math.tan(17*Math.PI/180)*asp)*180/Math.PI),r=6.5/Math.sin(halb*Math.PI/180);
+    const a=.86+Math.min(s,6)*.035;
+    pos.set(Math.sin(a)*r*.82,r*.56,Math.cos(a)*r*.82-1.6);ziel.set(.45,.2,-1.9);
+    p2.set(3.5,1.55,4.1);z2.set(1.45,.55,-.1);if(asp<1){p2.set(3.9,2,5.6);z2.set(1.4,.35,-.1)}
+    const a3=.98;
+    p3.set(Math.sin(a3)*r*.72,r*.68,Math.cos(a3)*r*.72-1.6);z3.set(.5,asp<1?-.2:-.9,-1.9);
+    // Handy: Platz für den Kostenkasten oben, rotes Schild unter die Tür
+    const handy=innerWidth<=800;if(handy&&schluss>0){p3.sub(z3).multiplyScalar(1+.22*schluss).add(z3);const h=1.75*schluss;p3.y+=h;z3.y+=h}
+    etikett.classList.toggle('tt-unten',handy&&s>5);
+    K.position.lerpVectors(pos,p2,nah*(1-zurueck)).lerp(p3,offen);
+    K.lookAt(ziel.clone().lerp(z2,nah*(1-zurueck)).lerp(z3,offen));
+    R.render(S,K);
+    setze(etikett,punkt,seg(s,3.6,3.8)*(1-seg(s,4,4.15))+seg(s,6.2,6.35));
+    setze(etikett2,punkt2,seg(s,6.3,6.45));
+    const ko=seg(s,6.4,6.55);kosten.style.opacity=ko;
+    balkenF.style.transform='scaleX('+Math.max(.02,weich(seg(s,6.5,6.8)))+')';
+    return rg>0;
+  }
+
+  let zielS=0,ist=0,laeuft=false,sichtbar=false;
+  function messen(){
+    const c=innerHeight*.6;let s=0;
+    for(const el of schritte){const r=el.getBoundingClientRect();s+=clamp((c-r.top)/r.height)}
+    zielS=s;
+  }
+  function tick(t){
+    ist=ruhig?zielS:ist+(zielS-ist)*.12;
+    if(Math.abs(zielS-ist)<.0005)ist=zielS;
+    const regnet=zeichne(ist,ruhig?0:t/1000);
+    if(sichtbar&&(ist!==zielS||(regnet&&!ruhig)))requestAnimationFrame(tick);else laeuft=false;
+  }
+  function anstoss(){if(sichtbar&&!laeuft){laeuft=true;requestAnimationFrame(tick)}}
+  addEventListener('scroll',()=>{messen();anstoss()},{passive:true});
+  new IntersectionObserver(e=>{sichtbar=e[e.length-1].isIntersecting;messen();anstoss()}).observe(buehne);
+  new ResizeObserver(()=>{
+    breite=buehne.clientWidth;hoehe=buehne.clientHeight;
+    R.setSize(breite,hoehe,false);K.aspect=breite/hoehe;K.updateProjectionMatrix();
+    messen();zeichne(ist,0);anstoss();
+  }).observe(buehne);
+  new MutationObserver(()=>{faerben();zeichne(ist,0)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-modus']});
+  messen();ist=zielS;zeichne(ist,0);
+}
+try{if(!window.THREE)throw new Error('three fehlt');start()}
+catch(e){$('#tt-ersatz').hidden=false;console.error(e)}
+}
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const seg=(s,a,b)=>clamp((s-a)/(b-a));
+const weich=t=>t*t*(3-2*t);
+const ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=$('#d3-bild'),buehne=$('#d3-buehne'),etikett=$('#d3-etikett'),etikett2=$('#d3-etikett2'),schritte=[...document.querySelectorAll('#bh-fall .d3-schritt')];
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue('--d3-'+n).trim();
 
 function start(){
@@ -1462,8 +1687,11 @@ catch(e){$('#d3-ersatz').hidden=false;console.error(e)}
     var pr=document.getElementById('pruefung');if(pr)etappen(pr);
     var te=document.getElementById('team');
     if(te){if(innerWidth<=760){l.push({y:absY(te),t:lesezeit(te.querySelector('.einl'))});q('.person').forEach(function(p){l.push({y:absY(p)-80,t:lesezeit(p)})})}else etappen(te)}
-    var t=document.getElementById('bau');if(t)etappen(t,30000);
-    q('.d3-schritt').forEach(function(el){var hh=el.offsetHeight;l.push({y:absY(el)-(ih*.6-hh*(schmal()?.75:.85)),t:lesezeit(el.querySelector('.d3-karte')||el)})});
+    // Beide Fälle nacheinander: Einleitung, dann die 3D-Schritte
+    [['bau','tt-fall'],['buerohaus','bh-fall']].forEach(function(f){
+      var t=document.getElementById(f[0]);if(t)etappen(t,30000);
+      q('#'+f[1]+' .d3-schritt').forEach(function(el){var hh=el.offsetHeight;l.push({y:absY(el)-(ih*.6-hh*(schmal()?.75:.85)),t:lesezeit(el.querySelector('.d3-karte')||el)})});
+    });
     var a=document.getElementById('akte');if(a)l.push({y:absY(a)-ih*.12,t:lesezeit(a)});
     var bu=document.getElementById('buehne');
     q('.szene').forEach(function(el){
